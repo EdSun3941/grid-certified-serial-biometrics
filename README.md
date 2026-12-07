@@ -1,6 +1,6 @@
 # Lagrangian relaxation for the FAR–FRR upper-bound curve in serial multimodal biometric authentication
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23072674.svg)](https://doi.org/10.5281/zenodo.23072674)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23072673.svg)](https://doi.org/10.5281/zenodo.23072673)
 
 Code and per-split results for the article
 
@@ -86,6 +86,10 @@ fold A with seed 3000 + split and fold B with seed 4000 + split. Further seeds a
 
 ## Version history
 
+Versions 1.0.0 to 1.3.1 accompanied pre-submission drafts of the article. "Review" and "revision" in their notes refer
+to the authors' internal checks of these drafts, not to journal peer review. Version 1.4.0 is the version of the submitted
+article.
+
 - **v1.4.0** (December 2026): version for the submission of the retitled article ("Lagrangian Relaxation for Optimizing
   the FAR–FRR Upper-Bound Curve ..."), with M.-C. Tsai among the authors. No experiment was rerun. New: the test of the
   constant-product model (`hyp_product_check.py`), the deployment rules of the held-out calibration (`deploy_rules.py`),
@@ -101,7 +105,7 @@ fold A with seed 3000 + split and fold B with seed 4000 + split. Further seeds a
   the revised author order of the article (M.-C. Tsai last), and `verify_numbers.py` checks the revised author list and
   affiliation and no longer mistakes the LaTeX primitive `\@@input` for an unreplaced placeholder. Code, results and
   all other checks are unchanged from v1.3.0.
-- **v1.3.0** (October 2026, second revision after review): estimand of the held-out calibration. All counts and means are
+- **v1.3.0** (October 2026, second pre-submission revision): estimand of the held-out calibration. All counts and means are
   expectations over a uniform random tie-break among the best fold-A orders, made before fold B is used; means over the
   deployed designs (test FRR, FAR, stages) are now weighted by the deployment probability p_j of each split
   (`analyze_fresh.py`, `analyze_foldA.py`, `analyze_mlp.py`), and the paired tests of the held-out calibration weight
@@ -112,7 +116,7 @@ fold A with seed 3000 + split and fold B with seed 4000 + split. Further seeds a
   and checks for the revised article in `verify_numbers.py`, whose solver-version check now reports a different
   running environment as information instead of a failure. Runs are unchanged. The preferred citation lists the six
   authors of the article. See `code/README.md`, section "IJIS v12".
-- **v1.2.0** (October 2026, revision after review): new title of the article ("Grid-Certified Corner-Dominating
+- **v1.2.0** (October 2026, pre-submission revision): new title of the article ("Grid-Certified Corner-Dominating
   FAR–FRR Envelopes ..."). New: a fold-A-only control of the held-out calibration (`run_foldA.py`, `analyze_foldA.py`,
   `results/E3foldA`; the fold-A designs reproduce those of `results/E3fresh`), and a sensitivity analysis of the
   presentation-attack stress test to attack strength, score shift and presentation-attack detection (`spoof_sens.py`).
@@ -120,20 +124,21 @@ fold A with seed 3000 + split and fold B with seed 4000 + split. Further seeds a
   (`merge_d4_spoof.py`), which changes the D4 SPRT entry of the per-trait spoof table (`T_rev_spoof_trait.csv`) from
   0.956 / 0.587 to 0.981 / 0.596. `verify_numbers.py --numbers-only` now also runs without the processed data (the
   checks that read them are skipped). All other results are unchanged. See `code/README.md`, section "IJIS v09".
-- **v1.1.0** (October 2026, revision after review): the held-out calibration now fixes the order of every method on
+- **v1.1.0** (October 2026, pre-submission revision): the held-out calibration now fixes the order of every method on
   fold A before fold B is used, and a split whose fold-A design cannot be calibrated on fold B has no deployed design
   (`analyze_fresh.py`; previously, orders that failed on fold B were dropped before the selection). The runs are
   unchanged; `T_fresh_*.csv` and `T_mlp_stats.csv` are recomputed. New: calibration sensitivity with order re-selection
   (`calib_sensitivity_all.py`, `analyze_sens.py`, `results/E3sensall`), a controlled simulation with known population
   error rates (`sim_controlled.py`, `analyze_sim.py`, `results/E9sim`), the D4 candidate-set analysis
   (`analyze_d4_subsets.py`), and `verify_numbers.py --numbers-only`. See `code/README.md`, section "IJIS v08".
-- **v1.0.0** (October 2026): version of the first submission.
+- **v1.0.0** (October 2026): first public version (pre-submission draft).
 
 ## Citation
 
-See `CITATION.cff`. Version 1.0.0 is archived at Zenodo, https://doi.org/10.5281/zenodo.23072674, and version 1.3.1 at
-https://doi.org/10.5281/zenodo.23284170; version 1.4.0 is the version used for the article as submitted to the
-*International Journal of Information Security*.
+See `CITATION.cff`. Version 1.4.0, the version used for the article as submitted to the *International Journal of
+Information Security*, is archived at Zenodo, https://doi.org/10.5281/zenodo.24915205 (commit 1abc367). Version 1.0.0 is
+archived at https://doi.org/10.5281/zenodo.23072674 and version 1.3.1 at https://doi.org/10.5281/zenodo.23284170;
+https://doi.org/10.5281/zenodo.23072673 resolves to the latest archived version.
 Please cite the article once it is published.
 
 ## License
