@@ -26,14 +26,21 @@ FULL = {  # journal abbreviations in refs.bib -> full titles (guidelines: full t
     "Comput. Vis. Image Understand.": "Computer Vision and Image Understanding", "Appl. Intell.": "Applied Intelligence",
     "J. Vis. Lang. Comput.": "Journal of Visual Languages \\& Computing", "IET Biometrics": "IET Biometrics",
     "IEEE Trans. Image Process.": "IEEE Transactions on Image Processing", "Mach. Intell. Res.": "Machine Intelligence Research",
+    "Statist. Sci.": "Statistical Science", "Automatica": "Automatica", "Sci. Adv.": "Science Advances",        # v14
+    "Inf. Fusion": "Information Fusion", "Ann. Math. Statist.": "The Annals of Mathematical Statistics",       # v17
+    "Ann. Appl. Statist.": "The Annals of Applied Statistics", "Int. J. Comput. Vis.": "International Journal of Computer Vision",
+    "Int. J. Inf. Secur.": "International Journal of Information Security",
+    "IEEE Trans. Netw. Service Manag.": "IEEE Transactions on Network and Service Management", "IEEE Access": "IEEE Access",   # v21
 }
 BOOKTITLE = {
     "Proc. SPIE 5404, Biometric Technology for Human Identification": "Biometric Technology for Human Identification, Proceedings of SPIE, vol.~5404",
     "Proc. IEEE Workshop Biometric Meas. Syst. Secur. Med. Appl. (BIOMS)": "2010 IEEE Workshop on Biometric Measurements and Systems for Security and Medical Applications (BIOMS)",
     "Proc. IEEE Conf. Comput. Vis. Pattern Recognit. Workshops (CVPRW)": "2013 IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
     "Proc. IEEE Int. Workshop Inf. Forensics Secur. (WIFS)": "2010 IEEE International Workshop on Information Forensics and Security (WIFS)",
+    "Proc. IEEE Int. Conf. Biometrics: Theory, Appl. Syst. (BTAS)": "2012 IEEE Fifth International Conference on Biometrics: Theory, Applications and Systems (BTAS)",
+    "Proc. Int. Conf. Learn. Represent. (ICLR)": "International Conference on Learning Representations (ICLR 2024)",   # v17
 }
-PUBLISHER = {"Cambridge Univ. Press": "Cambridge University Press"}
+PUBLISHER = {"Cambridge Univ. Press": "Cambridge University Press", "Wiley": "Wiley"}
 
 
 def parse_bib(txt):
@@ -109,7 +116,9 @@ def entry(key, typ, f):
         src = j + (f" {vol}{num}" if vol else "") + (f", {pg}" if pg else "")
         return f"{a}: {t}. {src} ({y}).{doi(f)}" + (f" ({f['addendum']})" if "addendum" in f else "")   # e.g. a published correction
     if typ == "inproceedings":
-        return f"{a}: {t}. In: {BOOKTITLE[f['booktitle']]}, pp.~{f['pages']} ({y}).{doi(f)}"
+        pg = f", pp.~{f['pages']}" if "pages" in f else ""                                     # v17: proceedings without page numbers
+        loc = doi(f) if "doi" in f else (f" \\url{{{f['url']}}}" if "url" in f else "")          # ... and without a DOI (official proceedings page)
+        return f"{a}: {t}. In: {BOOKTITLE[f['booktitle']]}{pg} ({y}).{loc}"
     if typ == "incollection":
         ed = authors(f["editor"]); ser = f", {f['series']}, vol.~{f['volume']}" if "series" in f else ""
         city = f.get("address", "").split(",")[0]

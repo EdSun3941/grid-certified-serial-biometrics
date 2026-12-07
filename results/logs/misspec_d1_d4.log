@@ -1,0 +1,94 @@
+fing_x_face original 0
+fing_x_face original 1
+fing_x_face original 2
+fing_x_face original 3
+fing_x_face original 4
+fing_x_face original 5
+fing_x_face original 6
+fing_x_face original 7
+fing_x_face original 8
+fing_x_face original 9
+fing_x_face new 10
+fing_x_face new 11
+fing_x_face new 12
+fing_x_face new 13
+fing_x_face new 14
+fing_x_face new 15
+fing_x_face new 16
+fing_x_face new 17
+fing_x_face new 18
+fing_x_face new 19
+fing_x_face new 20
+fing_x_face new 21
+fing_x_face new 22
+fing_x_face new 23
+fing_x_face new 24
+fing_x_face new 25
+fing_x_face new 26
+fing_x_face new 27
+fing_x_face new 28
+fing_x_face new 29
+lfw_x_fing D4 0
+lfw_x_fing D4 1
+lfw_x_fing D4 2
+lfw_x_fing D4 3
+lfw_x_fing D4 4
+lfw_x_fing D4 5
+lfw_x_fing D4 6
+lfw_x_fing D4 7
+lfw_x_fing D4 8
+lfw_x_fing D4 9
+        dataset       set   alpha        method   n  frr_train  frr_prod  frr_test  ratio_median  ratio_min  ratio_max  train_above_pred
+0   face_x_face       new  0.0001      LR-P1-N2  20     0.2791    0.1534    0.2780        1.8445     1.7040     1.9814               NaN
+1   face_x_face       new  0.0001  S1-Marcialis  20     0.2955    0.2435    0.2965        1.2834     1.0033     1.4680               NaN
+2   face_x_face       new  0.0001     S4-Direct  20     0.2590    0.2298    0.2603        1.1137     1.0403     1.2196               NaN
+3   face_x_face       new  0.0010      LR-P1-N2  20     0.1682    0.0627    0.1664        2.6765     2.5269     2.8588               NaN
+4   face_x_face       new  0.0010  S1-Marcialis  20     0.1898    0.1566    0.1881        1.2787     1.0033     1.4698               NaN
+5   face_x_face       new  0.0010     S4-Direct  20     0.1645    0.1132    0.1638        1.3197     1.1186     2.6793               NaN
+6   face_x_face       new  0.0100      LR-P1-N2  20     0.0770    0.0194    0.0749        3.9577     3.7030     4.4166               NaN
+7   face_x_face       new  0.0100  S1-Marcialis  20     0.0990    0.0821    0.0951        1.2639     1.0033     1.4697               NaN
+8   face_x_face       new  0.0100     S4-Direct  20     0.0777    0.0225    0.0769        3.5066     2.9573     4.1197               NaN
+9   face_x_face  original  0.0001      LR-P1-N2  10     0.2776    0.1530    0.2781        1.7932     1.7425     1.9158               1.0
+10  face_x_face  original  0.0001  S1-Marcialis  10     0.2955    0.2639    0.2971        1.0282     1.0030     1.4761               0.0
+11  face_x_face  original  0.0001     S4-Direct  10     0.2562    0.2249    0.2577        1.1261     1.0719     1.2668               0.0
+12  face_x_face  original  0.0010      LR-P1-N2  10     0.1677    0.0622    0.1651        2.7043     2.6099     2.7945               1.0
+13  face_x_face  original  0.0010  S1-Marcialis  10     0.1886    0.1682    0.1893        1.0269     1.0030     1.4814               0.0
+14  face_x_face  original  0.0010     S4-Direct  10     0.1602    0.1150    0.1633        1.3415     1.2272     2.4081               0.0
+15  face_x_face  original  0.0100      LR-P1-N2  10     0.0761    0.0186    0.0753        4.1049     3.8708     4.2746               0.0
+16  face_x_face  original  0.0100  S1-Marcialis  10     0.0973    0.0869    0.0982        1.0238     1.0030     1.4810               0.0
+17  face_x_face  original  0.0100     S4-Direct  10     0.0767    0.0220    0.0776        3.6735     2.8410     3.9036               0.0
+18  fing_x_face       new  0.0010      LR-P1-N2  20     0.0091    0.0062    0.0113        1.3870     0.0000     3.5565               NaN
+19  fing_x_face       new  0.0010  S1-Marcialis  20     0.0093    0.0055    0.0159        1.8129     0.5273     4.0492               NaN
+20  fing_x_face       new  0.0010     S4-Direct  20     0.0023    0.0099    0.0116        0.2571     0.0000     0.7856               NaN
+21  fing_x_face       new  0.0100      LR-P1-N2  20     0.0031    0.0042    0.0060        0.8786     0.0000     2.2028               NaN
+22  fing_x_face       new  0.0100  S1-Marcialis  20     0.0025    0.0032    0.0092        1.0824     0.0000     2.4019               NaN
+23  fing_x_face       new  0.0100     S4-Direct  20     0.0000    0.0055    0.0088        0.0000     0.0000     0.0000               NaN
+24  fing_x_face  original  0.0010      LR-P1-N2  10     0.0085    0.0071    0.0117        1.5964     0.4500     3.8513               0.0
+25  fing_x_face  original  0.0010  S1-Marcialis  10     0.0081    0.0042    0.0142        1.7796     0.6375     4.6101               0.0
+26  fing_x_face  original  0.0010     S4-Direct  10     0.0019    0.0097    0.0161        0.0000     0.0000     0.9267               0.0
+27  fing_x_face  original  0.0100      LR-P1-N2  10     0.0027    0.0030    0.0060        0.7692     0.0000     2.1143               0.0
+28  fing_x_face  original  0.0100  S1-Marcialis  10     0.0016    0.0027    0.0106        0.0000     0.0000     2.2279               0.0
+29  fing_x_face  original  0.0100     S4-Direct  10     0.0000    0.0058    0.0101        0.0000     0.0000     0.0000               0.0
+30   lfw_x_fing        D4  0.0001      LR-P1-N2  10     0.0031    0.0036    0.0042        0.9180     0.2051     1.2493               NaN
+31   lfw_x_fing        D4  0.0001  S1-Marcialis  10     0.0026    0.0027    0.0037        1.0112     0.3459     1.7913               NaN
+32   lfw_x_fing        D4  0.0001     S4-Direct  10     0.0018    0.0034    0.0045        0.5393     0.0000     1.0299               NaN
+33   lfw_x_fing        D4  0.0010      LR-P1-N2  10     0.0015    0.0019    0.0024        0.6749     0.4592     1.4696               NaN
+34   lfw_x_fing        D4  0.0010  S1-Marcialis  10     0.0005    0.0014    0.0012        0.0000     0.0000     1.0178               NaN
+35   lfw_x_fing        D4  0.0010     S4-Direct  10     0.0005    0.0015    0.0020        0.0000     0.0000     1.2178               NaN
+36   lfw_x_fing        D4  0.0100      LR-P1-N2  10     0.0015    0.0016    0.0023        0.8024     0.6834     1.6746               NaN
+37   lfw_x_fing        D4  0.0100  S1-Marcialis  10     0.0005    0.0008    0.0012        0.0000     0.0000     1.5994               NaN
+38   lfw_x_fing        D4  0.0100     S4-Direct  10     0.0001    0.0010    0.0015        0.0000     0.0000     0.8349               NaN
+        dataset       set   alpha   n  d_train  d_prod  d_test  d_far_train  n_prod_gp_lower  n_prod_gp_not_higher  n_train_gp_higher  n_test_gp_higher
+0   face_x_face       new  0.0001  20   0.0201 -0.0764  0.0177       0.0000               20                    20                 20                20
+1   face_x_face       new  0.0010  20   0.0038 -0.0506  0.0025       0.0000               20                    20                 17                14
+2   face_x_face       new  0.0100  20  -0.0006 -0.0030 -0.0020      -0.0000               20                    20                  5                 1
+3   face_x_face  original  0.0001  10   0.0214 -0.0719  0.0203      -0.0000               10                    10                 10                10
+4   face_x_face  original  0.0010  10   0.0075 -0.0528  0.0018       0.0000               10                    10                 10                 6
+5   face_x_face  original  0.0100  10  -0.0006 -0.0035 -0.0024       0.0000               10                    10                  0                 1
+6   fing_x_face       new  0.0010  20   0.0068 -0.0037 -0.0004      -0.0000               17                    17                 16                 8
+7   fing_x_face       new  0.0100  20   0.0031 -0.0013 -0.0028       0.0002               14                    14                 15                 3
+8   fing_x_face  original  0.0010  10   0.0066 -0.0026 -0.0044      -0.0000                6                     6                 10                 2
+9   fing_x_face  original  0.0100  10   0.0027 -0.0028 -0.0042       0.0002                9                     9                  7                 2
+10   lfw_x_fing        D4  0.0001  10   0.0013  0.0002 -0.0003       0.0000                4                     4                  8                 3
+11   lfw_x_fing        D4  0.0010  10   0.0011  0.0004  0.0004       0.0001                2                     2                  9                 6
+12   lfw_x_fing        D4  0.0100  10   0.0014  0.0006  0.0008       0.0008                0                     0                 10                 5

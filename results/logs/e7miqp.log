@@ -1,0 +1,53 @@
+=== fing_x_fing li_V N 08:18:57
+Traceback (most recent call last):
+  File "/home/claude/work/tifs/code/run_e7_miqp.py", line 55, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/work/tifs/code/run_e7_miqp.py", line 30, in main
+    D = dict(np.load(data_file(ds))); tr, te = make_blocks(D, [m], 0); del D
+                     ~~~~~~~~~^^^^
+  File "/home/claude/work/tifs/code/data.py", line 13, in data_file
+    raise FileNotFoundError(f"bssr1_{ds}.npz not found; run prepare_bssr1.py or set BSSR1_DIR")
+FileNotFoundError: bssr1_fing_x_fing.npz not found; run prepare_bssr1.py or set BSSR1_DIR
+=== fing_x_face face_C N 08:19:00
+N N 1 [('LR-BB exact dual', 1.17, 'complete'), ('MIQP-OA (HiGHS)', 0.94, 'optimal')]
+N N 2 [('LR-BB exact dual', 0.66, 'complete'), ('MIQP-OA (HiGHS)', 0.84, 'optimal')]
+N N 3 [('LR-BB exact dual', 0.7, 'complete'), ('MIQP-OA (HiGHS)', 0.92, 'optimal')]
+N N 4 [('LR-BB exact dual', 0.63, 'complete'), ('MIQP-OA (HiGHS)', 0.93, 'optimal')]
+N N 5 [('LR-BB exact dual', 0.69, 'complete'), ('MIQP-OA (HiGHS)', 0.83, 'optimal')]
+=== fing_x_fing li_V D 08:19:10
+Traceback (most recent call last):
+  File "/home/claude/work/tifs/code/run_e7_miqp.py", line 55, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/work/tifs/code/run_e7_miqp.py", line 30, in main
+    D = dict(np.load(data_file(ds))); tr, te = make_blocks(D, [m], 0); del D
+                     ~~~~~~~~~^^^^
+  File "/home/claude/work/tifs/code/data.py", line 13, in data_file
+    raise FileNotFoundError(f"bssr1_{ds}.npz not found; run prepare_bssr1.py or set BSSR1_DIR")
+FileNotFoundError: bssr1_fing_x_fing.npz not found; run prepare_bssr1.py or set BSSR1_DIR
+=== fing_x_face face_C D 08:19:11
+D nbins 30 [('LR-BB exact dual', 0.66, 'complete'), ('MIQP-OA (HiGHS)', 0.3, 'optimal')]
+D nbins 60 [('LR-BB exact dual', 5.71, 'complete'), ('MIQP-OA (HiGHS)', 1.35, 'optimal')]
+D nbins 120 [('LR-BB exact dual', 0.71, 'complete'), ('MIQP-OA (HiGHS)', 0.88, 'optimal')]
+D nbins 240 [('LR-BB exact dual', 0.66, 'complete'), ('MIQP-OA (HiGHS)', 2.46, 'optimal')]
+D nbins 480 [('LR-BB exact dual', 1.06, 'complete'), ('MIQP-OA (HiGHS)', 4.64, 'optimal')]
+D nbins 960 [('LR-BB exact dual', 1.74, 'complete'), ('MIQP-OA (HiGHS)', 7.41, 'optimal')]
+=== fing_x_fing li_V B 08:19:40
+Traceback (most recent call last):
+  File "/home/claude/work/tifs/code/run_e7_miqp.py", line 55, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/work/tifs/code/run_e7_miqp.py", line 30, in main
+    D = dict(np.load(data_file(ds))); tr, te = make_blocks(D, [m], 0); del D
+                     ~~~~~~~~~^^^^
+  File "/home/claude/work/tifs/code/data.py", line 13, in data_file
+    raise FileNotFoundError(f"bssr1_{ds}.npz not found; run prepare_bssr1.py or set BSSR1_DIR")
+FileNotFoundError: bssr1_fing_x_fing.npz not found; run prepare_bssr1.py or set BSSR1_DIR
+=== fing_x_face face_C B 08:19:41
+B bstep 0.1 [('LR-BB exact dual', 0.02, 'complete'), ('MIQP-OA (HiGHS)', 0.18, 'optimal')]
+B bstep 0.05 [('LR-BB exact dual', 0.75, 'complete'), ('MIQP-OA (HiGHS)', 1.32, 'optimal')]
+B bstep 0.02 [('LR-BB exact dual', 0.75, 'complete'), ('MIQP-OA (HiGHS)', 0.96, 'optimal')]
+B bstep 0.01 [('LR-BB exact dual', 7.58, 'complete'), ('MIQP-OA (HiGHS)', 3.81, 'optimal')]
+B bstep 0.005 [('LR-BB exact dual', 60.29, 'complete'), ('MIQP-OA (HiGHS)', 11.32, 'optimal')]
+=== done 08:21:09

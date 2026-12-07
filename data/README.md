@@ -38,5 +38,10 @@ python build_lfw_chimeric.py ../data/lfw_src
 
 This writes `lfw_x_fing.npz` (1680 subjects) next to the D2 file, and a build log `lfw_x_fing_build.json`. The build log of
 the file used for the article is included here; it records the SHA-256 values of the two models and of the output
-(`9bb835b36905d0467cede2629e0ff134396be27a085338f0a291ae77ea1c6cd1`). Only similarity scores are computed and kept;
-no images are stored.
+(`9bb835b36905d0467cede2629e0ff134396be27a085338f0a291ae77ea1c6cd1`). Only similarity scores are computed from the
+images. Besides the scores, the file keeps the LFW identity name and the BSSR1 subject index of each chimeric subject, which
+record the pairing; no images or face templates are stored, and the file is not redistributed.
+
+Note (IJIS v25): `np.savez` stores time stamps, so a file converted again with `prepare_bssr1.py` has another SHA-256 than the
+one listed above. The D2 file converted again on 2026-12-05 has SHA-256 `4be23cafe6af56205f9050268f331bb831b1f54e8d39e08ddd7bc89bf7f4a8fc`;
+its fingerprint scores equal those embedded in `lfw_x_fing.npz`, and it reproduces every stored D2 rate.

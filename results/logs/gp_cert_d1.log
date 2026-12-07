@@ -1,0 +1,19 @@
+fing_x_face 0
+fing_x_face 1
+fing_x_face 2
+fing_x_face 3
+fing_x_face 4
+fing_x_face 5
+fing_x_face 6
+fing_x_face 7
+fing_x_face 8
+fing_x_face 9
+       dataset  n_gp   max_rel_gap  median_rel_gap  n_gap_above_1e6      max_viol  max_rel_diff_stored  feasibility_agrees
+0  face_x_face   120  2.217560e-07    1.521006e-14                0  4.419354e-12         7.535306e-12                True
+1  fing_x_face  1280  3.460533e-07    4.123408e-09                0  7.153257e-09         2.079121e-10               False
+          dataset  seed  alpha                    order       rel_gap      max_viol  n_active
+204   fing_x_face     0  0.001       face_C>ri_V>face_G  1.960586e-07  7.647216e-13         6
+102   face_x_face     8  0.001            face_C>face_G  2.217560e-07  7.740475e-13         4
+226   fing_x_face     0  0.001  face_C>li_V>face_G>ri_V  2.248258e-07  8.972822e-13         8
+1216  fing_x_face     8  0.001              face_G>li_V  2.334035e-07  2.536860e-13         4
+970   fing_x_face     6  0.001       face_C>li_V>face_G  3.460533e-07  8.958390e-13         6

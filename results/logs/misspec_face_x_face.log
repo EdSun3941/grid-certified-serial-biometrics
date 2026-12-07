@@ -1,0 +1,56 @@
+face_x_face original 0
+face_x_face original 1
+face_x_face original 2
+face_x_face original 3
+face_x_face original 4
+face_x_face original 5
+face_x_face original 6
+face_x_face original 7
+face_x_face original 8
+face_x_face original 9
+face_x_face new 10
+face_x_face new 11
+face_x_face new 12
+face_x_face new 13
+face_x_face new 14
+face_x_face new 15
+face_x_face new 16
+face_x_face new 17
+face_x_face new 18
+face_x_face new 19
+face_x_face new 20
+face_x_face new 21
+face_x_face new 22
+face_x_face new 23
+face_x_face new 24
+face_x_face new 25
+face_x_face new 26
+face_x_face new 27
+face_x_face new 28
+face_x_face new 29
+        dataset       set   alpha        method   n  frr_train  frr_prod  frr_test  ratio_median  ratio_min  ratio_max  train_above_pred
+0   face_x_face       new  0.0001      LR-P1-N2  20     0.2791    0.1534    0.2780        1.8445     1.7040     1.9814               NaN
+1   face_x_face       new  0.0001  S1-Marcialis  20     0.2955    0.2435    0.2965        1.2834     1.0033     1.4680               NaN
+2   face_x_face       new  0.0001     S4-Direct  20     0.2590    0.2298    0.2603        1.1137     1.0403     1.2196               NaN
+3   face_x_face       new  0.0010      LR-P1-N2  20     0.1682    0.0627    0.1664        2.6765     2.5269     2.8588               NaN
+4   face_x_face       new  0.0010  S1-Marcialis  20     0.1898    0.1566    0.1881        1.2787     1.0033     1.4698               NaN
+5   face_x_face       new  0.0010     S4-Direct  20     0.1645    0.1132    0.1638        1.3197     1.1186     2.6793               NaN
+6   face_x_face       new  0.0100      LR-P1-N2  20     0.0770    0.0194    0.0749        3.9577     3.7030     4.4166               NaN
+7   face_x_face       new  0.0100  S1-Marcialis  20     0.0990    0.0821    0.0951        1.2639     1.0033     1.4697               NaN
+8   face_x_face       new  0.0100     S4-Direct  20     0.0777    0.0225    0.0769        3.5066     2.9573     4.1197               NaN
+9   face_x_face  original  0.0001      LR-P1-N2  10     0.2776    0.1530    0.2781        1.7932     1.7425     1.9158               1.0
+10  face_x_face  original  0.0001  S1-Marcialis  10     0.2955    0.2639    0.2971        1.0282     1.0030     1.4761               0.0
+11  face_x_face  original  0.0001     S4-Direct  10     0.2562    0.2249    0.2577        1.1261     1.0719     1.2668               0.0
+12  face_x_face  original  0.0010      LR-P1-N2  10     0.1677    0.0622    0.1651        2.7043     2.6099     2.7945               1.0
+13  face_x_face  original  0.0010  S1-Marcialis  10     0.1886    0.1682    0.1893        1.0269     1.0030     1.4814               0.0
+14  face_x_face  original  0.0010     S4-Direct  10     0.1602    0.1150    0.1633        1.3415     1.2272     2.4081               0.0
+15  face_x_face  original  0.0100      LR-P1-N2  10     0.0761    0.0186    0.0753        4.1049     3.8708     4.2746               0.0
+16  face_x_face  original  0.0100  S1-Marcialis  10     0.0973    0.0869    0.0982        1.0238     1.0030     1.4810               0.0
+17  face_x_face  original  0.0100     S4-Direct  10     0.0767    0.0220    0.0776        3.6735     2.8410     3.9036               0.0
+       dataset       set   alpha   n  d_train  d_prod  d_test  d_far_train  n_prod_gp_lower  n_prod_gp_not_higher  n_train_gp_higher  n_test_gp_higher
+0  face_x_face       new  0.0001  20   0.0201 -0.0764  0.0177          0.0               20                    20                 20                20
+1  face_x_face       new  0.0010  20   0.0038 -0.0506  0.0025          0.0               20                    20                 17                14
+2  face_x_face       new  0.0100  20  -0.0006 -0.0030 -0.0020         -0.0               20                    20                  5                 1
+3  face_x_face  original  0.0001  10   0.0214 -0.0719  0.0203         -0.0               10                    10                 10                10
+4  face_x_face  original  0.0010  10   0.0075 -0.0528  0.0017          0.0               10                    10                 10                 6
+5  face_x_face  original  0.0100  10  -0.0006 -0.0035 -0.0023          0.0               10                    10                  0                 1

@@ -1,0 +1,48 @@
+lfw_x_fing 0
+lfw_x_fing 1
+lfw_x_fing 2
+lfw_x_fing 3
+lfw_x_fing 4
+lfw_x_fing 5
+lfw_x_fing 6
+lfw_x_fing 7
+lfw_x_fing 8
+lfw_x_fing 9
+lfw_x_fing 0
+lfw_x_fing 1
+lfw_x_fing 2
+lfw_x_fing 3
+lfw_x_fing 4
+lfw_x_fing 5
+lfw_x_fing 6
+lfw_x_fing 7
+lfw_x_fing 8
+lfw_x_fing 9
+         script               column  n_rows  max_abs_diff_without_logreg  max_abs_diff_logreg  max_abs_diff_sprt_4_7
+0    spoof_sens             frr_test      80                 0.000000e+00             0.000000           0.000000e+00
+1    spoof_sens         frr_test_pad      80                 5.551115e-17             0.000000           0.000000e+00
+2    spoof_sens              acq_gen      80                 0.000000e+00             0.000000           0.000000e+00
+3    spoof_sens              acq_imp      80                 0.000000e+00             0.000000           0.000000e+00
+4    spoof_sens     strength_0_worst      80                 2.168404e-19             0.000013           0.000000e+00
+5    spoof_sens      strength_0_mean      80                 2.168404e-19             0.000013           0.000000e+00
+6    spoof_sens  strength_0.25_worst      80                 5.551115e-17             0.015712           5.551115e-17
+7    spoof_sens   strength_0.25_mean      80                 1.387779e-17             0.004827           0.000000e+00
+8    spoof_sens   strength_0.5_worst      80                 1.110223e-16             0.006744           0.000000e+00
+9    spoof_sens    strength_0.5_mean      80                 1.110223e-16             0.009435           0.000000e+00
+10   spoof_sens  strength_0.75_worst      80                 2.220446e-16             0.001444           0.000000e+00
+11   spoof_sens   strength_0.75_mean      80                 2.220446e-16             0.005740           0.000000e+00
+12   spoof_sens     strength_1_worst      80                 2.220446e-16             0.000230           0.000000e+00
+13   spoof_sens      strength_1_mean      80                 1.110223e-16             0.004241           0.000000e+00
+14   spoof_sens      shift_0.5_worst      80                 0.000000e+00             0.000136           0.000000e+00
+15   spoof_sens       shift_0.5_mean      80                 1.110223e-16             0.012817           1.110223e-16
+16   spoof_sens        shift_1_worst      80                 0.000000e+00             0.000128           0.000000e+00
+17   spoof_sens         shift_1_mean      80                 2.220446e-16             0.027659           0.000000e+00
+18   spoof_sens        pad_0.2_worst      80                 2.775558e-17             0.000045           0.000000e+00
+19   spoof_sens         pad_0.2_mean      80                 2.775558e-17             0.000831           0.000000e+00
+20   spoof_sens       pad_0.05_worst      80                 6.938894e-18             0.000011           0.000000e+00
+21   spoof_sens        pad_0.05_mean      80                 3.469447e-18             0.000208           0.000000e+00
+22  spoof_trait      spoof_trait_max      80                 2.220446e-16             0.000230           0.000000e+00
+23  spoof_trait     spoof_trait_mean      80                 1.110223e-16             0.004241           0.000000e+00
+24  spoof_trait           spoof_face      80                 0.000000e+00             0.000230           0.000000e+00
+25  spoof_trait    spoof_right_index      80                 0.000000e+00             0.030422           0.000000e+00
+26  spoof_trait     spoof_left_index      80                 0.000000e+00             0.042914           0.000000e+00

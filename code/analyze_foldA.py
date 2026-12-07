@@ -168,7 +168,33 @@ def main():
     P5 = pd.DataFrame(pd5); P5["source"] = ("T_foldA_category_splits.csv; held-out minus fold-A-only on the deployed tied orders; both arms use the same fold-A order, "
                    "so they share the tie-break and split j has weight p_j; n_eff = (sum p)^2 / sum p^2")
     P5.to_csv(f"{OUT}/T_foldA_pairdiff.csv", index=False)
+    # (6) v14 (simulated review of v13, m1): FRR cost of the held-out calibration for the proposed design, on one set of splits.
+    # On the splits in which the held-out calibration deploys a design (p_j > 0), three test FRRs: the bootstrap design on the
+    # whole training half (B), the fold-A-only versions of the deployed tied orders (A), and the held-out designs (X); each
+    # split weighted by p_j as in Sect. 5.2.  X - B = (X - A) + (A - B) holds split by split, so the weighted means add up.
+    # Weighted corrected resampled t (Sect. 5.4) for each difference; B uses its own tie-averaged order, A and X share the
+    # fold-A tie-break.
+    Bt = SEL[(SEL.method == MAIN) & (SEL.calib == "boot")][["dataset", "seed", "alpha", "frr_test"]].rename(columns={"frr_test": "frr_B"})
+    M6 = C5[C5.p > 0].merge(Bt, on=["dataset", "seed", "alpha"], how="left")
+    assert M6.frr_B.notna().all()
+    pd6 = []
+    for (ds, a), g in M6.groupby(["dataset", "alpha"]):
+        w = g.p.values; sw = w.sum(); wm_ = lambda v: float((w * v).sum() / sw)
+        row = dict(dataset=ds, alpha=a, n=len(g), n_eff=float(sw ** 2 / (w ** 2).sum()), deployed_expected=float(sw),
+                   frr_boot=wm_(g.frr_B.values), frr_foldA=wm_(g.frr_A_dep.values), frr_heldout=wm_(g.frr_X_dep.values))
+        for nm, d in [("heldout_minus_boot", g.frr_X_dep - g.frr_B), ("foldA_minus_boot", g.frr_A_dep - g.frr_B),
+                      ("heldout_minus_foldA", g.frr_X_dep - g.frr_A_dep)]:
+            d = d.values; m_, ci_, p_ = corrected_t_w(d, w)
+            row.update({nm: m_, nm + "_lo": ci_[0], nm + "_hi": ci_[1], nm + "_p": p_, nm + "_up": int((d > 0).sum()),
+                        nm + "_down": int((d < 0).sum()), nm + "_identical": bool(np.all(d == 0))})
+        row["heldout_rel_boot"] = row["heldout_minus_boot"] / row["frr_boot"]; row["foldA_rel_boot"] = row["foldA_minus_boot"] / row["frr_boot"]
+        row["heldout_rel_foldA"] = row["heldout_minus_foldA"] / row["frr_foldA"]
+        pd6.append(row)
+    P6 = pd.DataFrame(pd6); P6["source"] = ("T_foldA_category_splits.csv + T_foldA_selected.csv (boot); proposed design, splits with p_j > 0, weights p_j; "
+                                            "weighted corrected resampled t (analyze_rev.corrected_t_w)")
+    P6.to_csv(f"{OUT}/T_foldA_cost.csv", index=False)
     pd.set_option("display.width", 250)
+    print(P6.drop(columns="source").round(4).to_string())
     print(O5.drop(columns="source").round(4).to_string()); print(P5.drop(columns="source").round(4).to_string())
     print(rep.drop(columns="source").to_string())
     print(agg[agg.method == MAIN].pivot_table(index=["dataset", "alpha"], columns="calib", values=["n_deployed", "n_met", "far_ok", "frr_test", "far_over_alpha"]).round(3).to_string())

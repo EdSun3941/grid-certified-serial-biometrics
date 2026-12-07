@@ -1,0 +1,22 @@
+fing_x_face 0
+fing_x_face 1
+fing_x_face 2
+fing_x_face 3
+fing_x_face 4
+fing_x_face 5
+fing_x_face 6
+fing_x_face 7
+fing_x_face 8
+fing_x_face 9
+lfw_x_fing 0
+lfw_x_fing 1
+lfw_x_fing 2
+lfw_x_fing 3
+Traceback (most recent call last):
+  File "/home/claude/work/tifs/code/pad_sens.py", line 140, in <module>
+    pd.DataFrame(run(ds)).to_csv(f"{OUT}/pad_sens_raw_{ds}.csv", index=False)
+                 ~~~^^^^
+  File "/home/claude/work/tifs/code/pad_sens.py", line 116, in run
+    assert abs(chk - want) < 1e-9, (ds, seed, meth, chk, want)
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('lfw_x_fing', 4, 'S3-SPRT', np.float64(0.01649357499999682), np.float64(0.0140775035714284))

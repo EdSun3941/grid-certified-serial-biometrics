@@ -80,7 +80,8 @@ def sys_rows(sysr, st, ds, label):
                 if len(r) and m == "HYP" and r.n_seeds.iloc[0] > 0:
                     s_ = st[(st.dataset == ds) & np.isclose(st.alpha, a) & (st.method == m) & (st.family == "primary")]
                     mark = (MK_LO if s_.mean_diff.iloc[0] < 0 else MK_HI) if (len(s_) and pd.notna(s_.p_holm.iloc[0]) and s_.p_holm.iloc[0] < 0.05) else ""
-                    cells.append(f"{r.frr_test.iloc[0]:.4f}{mark}{MK_PART}".replace("}}$$^{\\mathrm{", ",")); continue
+                    cnt_ = (f" ({r.far_ok.iloc[0] * r.n_seeds.iloc[0]:.0f})" if SPRINGER and pd.notna(r.far_ok.iloc[0]) else "")   # v15: count over the feasible splits
+                    cells.append(f"{r.frr_test.iloc[0]:.4f}{mark}{MK_PART}".replace("}}$$^{\\mathrm{", ",") + cnt_); continue
                 cells.append("--"); continue
             r = r.iloc[0]; txt = f"{r.frr_test:.4f}"
             if m == "LR-P1-N2": txt = f"{r.frr_test:.4f}" if SPRINGER else f"\\textbf{{{r.frr_test:.4f}}}"
@@ -90,7 +91,7 @@ def sys_rows(sysr, st, ds, label):
                     txt += MK_LO if s.mean_diff.iloc[0] < 0 else MK_HI
             k_ok = 10 * r.far_ok
             if pd.notna(r.far_ok):
-                txt += (" (" + f"{k_ok:.2f}".rstrip("0").rstrip(".") + ")") if (SPRINGER and abs(k_ok - round(k_ok)) > 1e-9) else f" ({k_ok:.0f})"
+                txt += (" (" + f"{k_ok:.1f}" + ")") if (SPRINGER and abs(k_ok - round(k_ok)) > 1e-6) else f" ({k_ok:.0f})"   # v14: one decimal
             cells.append(txt)
         out.append(" & ".join(cells) + r" \\")
     return out
@@ -109,7 +110,7 @@ for m, _ in cols:
     if FRESH: r = pd.concat([r, fsys[(fsys.dataset == "lfw_x_fing") & (fsys.method == m)]])
     stg.append(f"{r.stages_gen.min():.2f}--{r.stages_gen.max():.2f}" if len(r) else "--")
 lines.append(r"\midrule")
-lines.append((r"\multicolumn{2}{@{}l}{\makecell[l]{Stages per\\genuine claim}} & " if SPRINGER else r"\multicolumn{2}{@{}l}{Stages per genuine claim} & ") + " & ".join(stg) + r" \\")
+lines.append((r"\multicolumn{2}{@{}l}{\makecell[l]{Matcher\\invocations per\\genuine claim}} & " if SPRINGER else r"\multicolumn{2}{@{}l}{Stages per genuine claim} & ") + " & ".join(stg) + r" \\")
 open(f"{OUT}/tab_system_body.tex", "w").write("\n".join(lines) + "\n")
 print(open(f"{OUT}/tab_system_body.tex").read())
 
@@ -165,9 +166,11 @@ if FRESH and os.path.exists(f"{T}/T_fresh_compliance.csv"):
     def ccell(ds, a, calib, ss, k=3):
         r = comp[(comp.dataset == ds) & np.isclose(comp.alpha, a) & (comp.calib == calib) & (comp.split_set == ss)]
         if len(r) == 0: return ["--"] * k
-        r = r.iloc[0]; n = int(r.n); fmt = lambda v: f"{v:.2f}".rstrip("0").rstrip(".")
+        r = r.iloc[0]; n = int(r.n); fmt = lambda v: f"{v:.1f}"          # v14: tie-averaged counts with one decimal throughout
         if calib == "xfit":   # v08: deployed designs (order fixed on fold A), test FAR <= alpha among them, FAR/alpha, FRR
-            return [f"{fmt(r.n_deployed)}/{n}", fmt(r.n_met), f"{r.far_over_alpha:.2f}", f"{r.frr_test:.4f}"]
+            # v14: share of the deployed designs (conditional compliance) and of all splits (per-split compliance) meeting alpha
+            return [f"{fmt(r.n_deployed)}/{n}", fmt(r.n_met), f"{100 * r.n_met / r.n_deployed:.0f}", f"{100 * r.n_met / n:.0f}",
+                    f"{r.far_over_alpha:.2f}", f"{r.frr_test:.4f}"]
         cnt = fmt(r.far_ok * n)
         return [f"{cnt}/{n}", f"{r.far_over_alpha:.2f}", f"{r.frr_test:.4f}"][:k]
     for ds, lab in [("fing_x_face", "D1"), ("fing_x_fing", "D2"), ("face_x_face", "D3"), ("lfw_x_fing", "D4")]:
@@ -179,3 +182,46 @@ if FRESH and os.path.exists(f"{T}/T_fresh_compliance.csv"):
         lines.append(r"\midrule")
     open(f"{OUT}/tab_compliance_body.tex", "w").write("\n".join(lines[:-1]) + "\n")
     print(open(f"{OUT}/tab_compliance_body.tex").read())
+
+# ------------------------------------------------------------------ IJIS v17: test of the constant-product model (Table 4)
+if SPRINGER and os.path.exists(f"{T}/T_hyp_product.csv"):
+    hp = pd.read_csv(f"{T}/T_hyp_product.csv"); hp = hp[hp.scope == "all"]
+    MNAME = {"face_C": "Face C", "face_G": "Face G", "li_V": "Left index", "ri_V": "Right index", "face_S": "Face SFace"}
+    p3 = lambda v: (f"{1e3 * v:.2f}" if 1e3 * v >= 0.1 else f"{1e3 * v:.3f}")          # products in units of 1e-3
+    lines = []
+    for ds, lab in [("fing_x_face", "D1"), ("fing_x_fing", "D2"), ("face_x_face", "D3"), ("lfw_x_fing", "D4")]:
+        g = hp[hp.dataset == ds]
+        for k, (_, r) in enumerate(g.iterrows()):
+            lines.append(" & ".join([lab if k == 0 else "", MNAME[r.matcher], p3(r.eer2), p3(r.c_corner), p3(r["prod_0.1"]), p3(r["prod_0.01"]), p3(r["prod_0.001"]),
+                                     p3(r["prod_0.0001"]), f"{r.prod_ratio:.0f}", f"$-${abs(r.slope):.2f}", f"{r['hyp_over_0.001']:.1f}"]) + r" \\")
+        lines.append(r"\midrule")
+    open(f"{OUT}/tab_product_body.tex", "w").write("\n".join(lines[:-1]) + "\n")
+    print(open(f"{OUT}/tab_product_body.tex").read())
+
+# v15 (IJIS only): typographic minus signs in the numeric cells of Tables 4 and 7 (a text-mode hyphen was printed before)
+if SPRINGER:
+    import re as _re
+    for _f in ["tab_decomp_body.tex", "tab_solver_body.tex"]:
+        _t = open(f"{OUT}/{_f}").read(); _t = _re.sub(r"(?<![\w${^_-])-(?=\d)", "$-$", _t); open(f"{OUT}/{_f}", "w").write(_t)
+
+# ------------------------------------------------------------------ IJIS v19: best single matcher against the selected design (Table S32 of Online Resource 1)
+if SPRINGER and os.path.exists(f"{T}/T_single_matcher.csv") and os.path.exists(f"{T}/T_single_matched.csv"):
+    sm = pd.read_csv(f"{T}/T_single_matcher.csv"); mm = pd.read_csv(f"{T}/T_single_matched.csv").set_index(["splits", "dataset", "alpha"])
+    pf = lambda p: "$<$0.001" if p < 0.0005 else (f"{p:.3f}" if p < 0.0995 else f"{p:.2f}")
+    cn = lambda v: f"{v:.0f}" if abs(v - round(v)) < 1e-6 else f"{v:.1f}"
+    lines = []
+    BSS = ["fing_x_face", "fing_x_fing", "face_x_face"]; LAB = {"fing_x_face": "D1", "fing_x_fing": "D2", "face_x_face": "D3", "lfw_x_fing": "D4"}
+    for tag, dss, tl in [("original", BSS, "0--9"), ("new", BSS, "10--29"), ("new", ["lfw_x_fing"], "0--9")]:      # split seeds
+        for j, ds in enumerate(dss):
+            g = sm[(sm.splits == tag) & (sm.dataset == ds)].sort_values("alpha", ascending=False)
+            for k, (_, r) in enumerate(g.iterrows()):
+                m = mm.loc[(tag, ds, r.alpha)]
+                lines.append(" & ".join([tl if (j == 0 and k == 0) else "", LAB[ds] if k == 0 else "", AL[r.alpha],
+                                         f"{r.frr_single:.4f}", f"{r.far_single_over_alpha:.2f}", f"{cn(r.n_met_single)}/{int(r.n)}",
+                                         f"{r.frr_sel:.4f}", f"{r.far_sel_over_alpha:.2f}", f"{cn(r.n_met_sel)}/{int(r.n)}", f"{r.stages_gen:.2f}",
+                                         f"{100 * r.reduction:.0f}", f"{int(r.n_lower)}/{int(r.n)}", pf(r.p_holm),
+                                         f"{m.frr_single_matched:.4f}", f"{m.frr_sel_matched:.4f}", f"{100 * m.reduction:.0f}", f"{int(m.n_lower)}/{int(m.n)}", pf(m.p_holm)]) + r" \\")
+            lines.append(r"\cmidrule(l){2-18}")
+        lines[-1] = r"\midrule"
+    open(f"{OUT}/tab_single_body.tex", "w").write("\n".join(lines[:-1]) + "\n")
+    print(open(f"{OUT}/tab_single_body.tex").read())

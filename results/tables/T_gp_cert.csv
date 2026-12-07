@@ -1,0 +1,4 @@
+dataset,n_gp,max_rel_gap,median_rel_gap,n_gap_above_1e6,max_viol,max_rel_diff_stored,n_stored_feasible,n_stored_feasible_not_reproduced,source
+face_x_face,120,2.217559882389253e-07,1.5210055437364645e-14,0,4.419353771822898e-12,7.535305712735862e-12,120,0,"gp_cert.py: GPs of the proposed designs (E3b LR-P1-N2, original splits), Lagrangian lower bound with KKT multipliers"
+fing_x_face,1280,3.4605329224390857e-07,4.123407837397508e-09,0,7.153256542657971e-09,2.0791313115609e-10,956,0,"gp_cert.py: GPs of the proposed designs (E3b LR-P1-N2, original splits), Lagrangian lower bound with KKT multipliers"
+fing_x_fing,120,2.4862841985218154e-07,6.328271240363392e-15,0,5.438094419218942e-12,8.317790900491673e-13,120,0,"gp_cert.py: GPs of the proposed designs (E3b LR-P1-N2, original splits), Lagrangian lower bound with KKT multipliers"

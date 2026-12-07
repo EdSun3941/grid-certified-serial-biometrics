@@ -1,0 +1,5 @@
+key,doi_or_id,checked_against,title_match,venue_volume_issue_pages_year_match,authors_match,note
+duran1986,10.1007/BF02592064,api.crossref.org (2026-10-01),yes,"Mathematical Programming 36(3) 307-339, 1986: yes","Duran, Grossmann: yes",
+zhong2021,10.1109/TIP.2020.3048632,api.crossref.org (2026-10-01),yes,"IEEE Transactions on Image Processing 30, 2587-2598, 2021: yes","Zhong, Deng, Hu, Zhao, Li, Wen: yes",
+wu2023,10.1007/s11633-023-1423-y,api.crossref.org (2026-10-01),yes,"Machine Intelligence Research 20(5) 656-665, 2023: yes","Wu, Peng, Yu: yes",
+huang2007,UMass Amherst Tech. Rep. 07-49,checked by a literature-verification subagent during the v02 revision (2026-09-30),yes,"Technical Report 07-49, University of Massachusetts, Amherst, 2007: yes","Huang, Ramesh, Berg, Learned-Miller: yes",no DOI

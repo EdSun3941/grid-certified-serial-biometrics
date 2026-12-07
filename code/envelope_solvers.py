@@ -327,10 +327,16 @@ def fit_with_cuts(fitter, xf, yf, xd, yd, max_rounds=10, add=30, **kw):
         worst = bad[np.argsort(-viol[bad])][:add]
         x = np.concatenate([x, xd[worst]]); y = np.concatenate([y, yd[worst]])
         o = np.argsort(x); x, y = x[o], y[o]
+    # v26: the rounds ran out with dominance violations left (the experiments use experiment_core.fit_envelope, which
+    # records `dominates_all`; this helper now warns as well and appends -1 to the round log)
+    import warnings
+    warnings.warn(f"fit_with_cuts: {info_all[-1]} corners still violated after {max_rounds} rounds; the curve does not dominate")
+    info_all.append(-1)
     return out, x, y, info_all
 
 # ----------------------------------------------------------------------------- exact Lagrangian dual (revision)
 from scipy.optimize import nnls as _nnls
+QP_DIAG = {}                                     # v26: diagnostics of the last convexified P1 solution
 
 def _convexified_p1(P, y, groups, N, tol=1e-9):
     """Convex hull relaxation of P1 (the primal form of the Lagrangian dual):
@@ -355,6 +361,10 @@ def _convexified_p1(P, y, groups, N, tol=1e-9):
                      options={"ftol": 1e-15, "maxiter": 5000})
         if best is None or r.fun < best.fun: best = r
     v = best.x; yh = Q @ v; res = yh - y
+    # v26 diagnostics only (the solution used is unchanged): status of the selected SLSQP run and its largest violation
+    # of the curve constraints relative to max(1e-12, y); see fit_exact_dual, which reports them for the root node
+    QP_DIAG.update(success=bool(best.success), max_rel_violation=float(np.max(np.maximum(-res, 0.0) / np.maximum(y, 1e-12))),
+                   value=float(best.fun))
     # KKT multipliers: 2 Q^T res = Q_A^T lam_A - sum_j nu_j e_j/s ... + kappa_Z (all >= 0), solved by NNLS
     A = np.where(res <= tol * np.maximum(1.0, y))[0]
     Z = np.where(v <= 1e-12 * np.maximum(1.0, s))[0]
@@ -436,6 +446,8 @@ def fit_exact_dual(x, y, B, N, obj, time_limit=600.0, eps=1e-4, enum_leaf=16, re
     if mono_terms: try_key([int(np.argmin(np.abs(B - mono_terms[0][1])))])
     def node_eval(iv):
         zd, mu, w, val = exact_dual_node(Phi, yv, obj, N, iv, U, caps=caps)
+        if obj == "P1": zd = max(zd, 0.0)   # v26: the P1 objective is a sum of squares, so 0 is a valid bound (Z_D(0) = 0);
+        #   pruning needs a bound of at least (1 - eps) U > 0, so the floor changes only bounds reported below zero
         if w is not None:
             contrib = w * colmax                                   # contribution of each exponent to the curve
             order = [b for b in np.argsort(-contrib) if contrib[b] > 1e-12 * max(contrib.max(), 1e-300)]
@@ -446,7 +458,7 @@ def fit_exact_dual(x, y, B, N, obj, time_limit=600.0, eps=1e-4, enum_leaf=16, re
                     for comb in itertools.combinations(top, N): try_key(comb)
         return zd
     root_iv = [(0, nB - 1)] * N
-    root_lb = node_eval(root_iv)
+    QP_DIAG.clear(); root_lb = node_eval(root_iv); root_qp = dict(QP_DIAG); root_lb_first = root_lb
     root_lb = max(root_lb, node_eval(root_iv))      # re-evaluate with the improved incumbent (tighter caps)
     root_ub = U
     root_gap = max(0.0, (U - root_lb) / U) if U > 0 else 0.0
@@ -481,7 +493,9 @@ def fit_exact_dual(x, y, B, N, obj, time_limit=600.0, eps=1e-4, enum_leaf=16, re
     return out_terms, U, {"lb": lbf, "gap": max(0.0, (U - lbf) / U) if U > 0 else 0.0, "root_lb": root_lb,
                           "root_ub": root_ub, "root_gap": root_gap, "nodes": nodes, "time": time.time() - t0,
                           "complete": len(heap) == 0 and not open_leaves, "n_open_leaves": len(open_leaves),
-                          "n_qp": cache.n_solves}
+                          "n_qp": cache.n_solves, "root_qp_success": root_qp.get("success"),
+                          "root_qp_max_rel_violation": root_qp.get("max_rel_violation"), "root_qp_value": root_qp.get("value"),
+                          "root_lb_first": root_lb_first}
 
 def fit_milp_p2(x, y, B, N, time_limit=600.0, rel=False, caps=True):
     """Reference MILP for P2 on the grid (HiGHS via scipy.optimize.milp): binary z_b selects exponent b,

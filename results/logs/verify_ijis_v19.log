@@ -1,0 +1,960 @@
+============================== Data (Section V, Table I)
+OK   D1 face_C EER: computed 0.0444799 -> 0.044 vs printed 0.044
+OK   D1 face_C FRR@1e-3: computed 0.160542 -> 0.161 vs printed 0.161
+OK   D1 face_G EER: computed 0.0580271 -> 0.058 vs printed 0.058
+OK   D1 face_G FRR@1e-3: computed 0.222437 -> 0.222 vs printed 0.222
+OK   D1 li_V EER: computed 0.0851307 -> 0.085 vs printed 0.085
+OK   D1 li_V FRR@1e-3: computed 0.168279 -> 0.168 vs printed 0.168
+OK   D1 ri_V EER: computed 0.0504063 -> 0.05 vs printed 0.050
+OK   D1 ri_V FRR@1e-3: computed 0.10058 -> 0.101 vs printed 0.101
+OK   D2 li_V EER: computed 0.0776843 -> 0.078 vs printed 0.078
+OK   D2 li_V FRR@1e-3: computed 0.188333 -> 0.188 vs printed 0.188
+OK   D2 ri_V EER: computed 0.0526021 -> 0.053 vs printed 0.053
+OK   D2 ri_V FRR@1e-3: computed 0.121 -> 0.121 vs printed 0.121
+OK   D3 face_C EER: computed 0.0528476 -> 0.053 vs printed 0.053
+OK   D3 face_C FRR@1e-3: computed 0.186167 -> 0.186 vs printed 0.186
+OK   D3 face_G EER: computed 0.0626973 -> 0.063 vs printed 0.063
+OK   D3 face_G FRR@1e-3: computed 0.235667 -> 0.236 vs printed 0.236
+OK   D1 counts 517/266,772
+OK   D2 impostors 3.6e7: computed 3.5994 -> 3.6 vs printed 3.6
+OK   D3 impostors 1.8e7: computed 1.7994 -> 1.8 vs printed 1.8
+OK   D1 C-G genuine corr: computed 0.491032 -> 0.49 vs printed 0.49
+OK   D1 L-R genuine corr: computed 0.40803 -> 0.41 vs printed 0.41
+OK   D1 face-finger corr min: computed -0.124372 -> -0.12 vs printed -0.12
+OK   D1 face-finger corr max: computed -0.0232404 -> -0.02 vs printed -0.02
+OK   D2 L-R genuine corr: computed 0.412566 -> 0.41 vs printed 0.41
+OK   D3 C-G genuine corr: computed 0.482101 -> 0.48 vs printed 0.48
+OK   D3 genuine corr (discussion): computed 0.482101 -> 0.48 vs printed 0.48
+OK   same-modality impostor corr min: computed 0.120664 -> 0.12 vs printed 0.12
+OK   same-modality impostor corr max: computed 0.15715 -> 0.16 vs printed 0.16
+OK   D1 probe rows with failure scores: computed 1 -> 1.0 vs printed 1
+OK   D3 face C failure share %: computed 0.1999 -> 0.2 vs printed 0.2
+OK   D3 face C failed genuine: computed 12 -> 12.0 vs printed 12
+OK   no failure scores in D3 face G / D2
+OK   D1 test genuine about 260 (258 or 259)
+OK   D1 training genuine: computed 258 -> 258.0 vs printed 258
+OK   D1 test impostors 6.7e4: computed 6.65637 -> 6.7 vs printed 6.7
+OK   D1 FRR resolution: computed 0.003861 -> 0.004 vs printed 0.004
+OK   D1 ordered subsets: computed 64 -> 64.0 vs printed 64
+OK   corrected t variance factor: computed 11 -> 11.0 vs printed 11
+============================== Envelope tightness (Section VI-A, introduction)
+OK   HYP SSE ratio D1 (x1e5): computed 7.96764 -> 8.0 vs printed 8.0
+OK   HYP SSE ratio D2 (x1e11): computed 2.19591 -> 2.2 vs printed 2.2
+OK   HYP SSE ratio D3 (x1e6): computed 2.66823 -> 2.7 vs printed 2.7
+OK   intro HYP ratio low (x1e5): computed 7.96764 -> 8.0 vs printed 8
+OK   intro HYP ratio high (x1e11): computed 2.19591 -> 2.0 vs printed 2
+OK   MONO SSE ratio min: computed 0.999744 -> 1.0 vs printed 1.00
+OK   MONO SSE ratio max: computed 1.02555 -> 1.03 vs printed 1.03
+OK   NLS-N2 SSE ratio min: computed 0.839132 -> 0.84 vs printed 0.84
+OK   NLS-N2 SSE ratio max: computed 1.17103 -> 1.17 vs printed 1.17
+OK   MAXMONO-K3 SSE ratio min: computed 4.28886 -> 4.3 vs printed 4.3
+OK   MAXMONO-K3 SSE ratio max: computed 1058.13 -> 1058.0 vs printed 1058
+OK   DE SSE ratio (all): computed 0.989421 -> 0.99 vs printed 0.99
+OK   DE SSE ratio max: computed 0.992665 -> 0.99 vs printed 0.99
+OK   single monomial, DE and scaled least squares: pooled SSE ratio min: computed 0.839132 -> 0.84 vs printed 0.84
+OK   ... pooled SSE ratio max: computed 1.17103 -> 1.17 vs printed 1.17
+OK   test corners above envelope D1 %: computed 15.253 -> 15.3 vs printed 15.3
+OK   test corners above envelope D2 %: computed 15.1479 -> 15.1 vs printed 15.1
+OK   test corners above envelope D3 %: computed 1.21166 -> 1.2 vs printed 1.2
+============================== Solvers (Sections IV, VI-B), against the independent exact reference
+OK   subgradient root bound shortfall P1 mean %: computed 61.0955 -> 61.0 vs printed 61
+OK   subgradient root bound shortfall P2 mean %: computed 71.0678 -> 71.0 vs printed 71
+OK   abstract: subgradient 61%-71%: computed 61.0955 -> 61.0 vs printed 61
+OK   Sec. IV: subgradient 61% / 71%: computed 71.0678 -> 71.0 vs printed 71
+OK   subgradient root bound often zero
+OK   subgradient primal worst %: computed 28.3257 -> 28.3 vs printed 28.3
+OK   first-version enumeration wrong instances: computed 2 -> 2.0 vs printed 2
+OK   first-version excess 1 %: computed 0.0435622 -> 0.04 vs printed 0.04
+OK   first-version excess 2 %: computed 0.160477 -> 0.16 vs printed 0.16
+OK   first-version LR-BB wrong in the same instances and claimed zero gap
+OK   P1 root bound = optimum: computed 39 -> 39.0 vs printed 39
+OK   P1 root shortfall other %: computed 0.258081 -> 0.26 vs printed 0.26
+OK   P1 nodes of that instance: computed 41 -> 41.0 vs printed 41
+OK   Sect. 6.2: root gap 39 of 40: computed 39 -> 39.0 vs printed 39
+OK   intro: root gap 39 of 40: computed 39 -> 39.0 vs printed 39
+OK   conclusion: root gap 39 of 40: computed 39 -> 39.0 vs printed 39
+OK   P2 root bound = optimum: computed 37 -> 37.0 vs printed 37
+OK   P2 root shortfall max %: computed 1.85728 -> 1.86 vs printed 1.86
+OK   P2 mean nodes: computed 3.575 -> 3.6 vs printed 3.6
+OK   P2 max nodes: computed 44 -> 44.0 vs printed 44
+OK   every exact-dual run reproduced the optimum and certified it
+OK   MILP within 1e-4 of optimum
+OK   DE P1 mean below optimum %: computed 0.492253 -> 0.5 vs printed 0.5
+OK   DE P1 always below the grid optimum
+OK   DE P2 min %: computed 1.94545 -> 1.9 vs printed 1.9
+OK   DE P2 max %: computed 2.77219 -> 2.8 vs printed 2.8
+OK   P1 instances with one or two adjacent exponents: computed 38 -> 38.0 vs printed 38
+OK   D1 face C support -0.26 -0.24
+OK   continuous monomial never worse in the compact instances
+OK   continuous monomial best improvement %: computed 1.37148 -> 1.4 vs printed 1.4
+OK   continuous monomial worse 1 %: computed 6.57667 -> 6.6 vs printed 6.6
+OK   continuous monomial worse 2 %: computed 23.3689 -> 23.4 vs printed 23.4
+OK   the gap instance is one of the two non-compact ones
+OK   steep/shallow example -1.62 -0.28
+OK   IJIS: the 6.6% instance is D3 face G with three support exponents and is the duality-gap instance
+OK   Sect. 6.2: continuous monomial up to 1.4%: computed 1.37148 -> 1.4 vs printed 1.4
+OK   P1 N=2..5 certified at root
+OK   P1 values identical N=2..5
+OK   E7 D2 P1 time min: computed 0.457796 -> 0.46 vs printed 0.46
+OK   E7 D2 P1 time max: computed 0.619353 -> 0.62 vs printed 0.62
+OK   E7 D1 P1 time min: computed 0.742633 -> 0.74 vs printed 0.74
+OK   E7 D1 P1 time max: computed 1.02525 -> 1.03 vs printed 1.03
+OK   all P2 runs certified
+OK   LR-BB P2 max time <= 2.1 s
+OK   MILP max time <= 5.2 s
+OK   P1 time m=601 min: computed 44.5739 -> 45.0 vs printed 45
+OK   P1 time m=601 max: computed 58.8124 -> 59.0 vs printed 59
+OK   subgradient LR-BB and enumeration not certified for N>=4 in 600 s
+OK   main envelopes identical after refit: computed 75 -> 75.0 vs printed 75
+OK   main envelopes: largest difference %: computed 0.747832 -> 0.75 vs printed 0.75
+OK   all refits certified
+============================== System-level results (Section VI-C, abstract)
+OK   HYP infeasible at alpha<=1e-3
+OK   HYP: no feasible design in any order/split at alpha<=1e-3
+OK   HYP/proposed ratio min: computed 1.09606 -> 1.1 vs printed 1.1
+OK   HYP/proposed ratio max: computed 5.98762 -> 6.0 vs printed 6.0
+OK   D2 1e-3 proposed: computed 0.0686167 -> 0.0686 vs printed 0.0686
+OK   D2 1e-3 Marcialis: computed 0.0959333 -> 0.0959 vs printed 0.0959
+OK   D2 1e-3 CI low: computed -0.0324638 -> -0.032 vs printed -0.032
+OK   D2 1e-3 CI high: computed -0.0221695 -> -0.022 vs printed -0.022
+OK   Marcialis significant settings (D2,D3): computed 5 -> 5.0 vs printed 5
+OK   symmetric significant settings (D2,D3): computed 3 -> 3.0 vs printed 3
+OK   symmetric = Marcialis thresholds in the three significant settings
+OK   Marcialis reduction min %: computed 12.7862 -> 13.0 vs printed 13
+OK   Marcialis reduction max %: computed 35.239 -> 35.0 vs printed 35
+OK   abstract: 13%-35% in five of six settings
+OK   direct search min Holm p: computed 0.0611405 -> 0.06 vs printed 0.06
+OK   direct search never significant
+OK   largest difference to direct search: computed 0.02035 -> 0.02 vs printed 0.020
+OK   ... on D3 at 1e-4
+OK   largest |difference| is that one
+OK   SPRT lower and significant in all four D2/D3 alpha<=1e-3 settings
+OK   SPRT advantage min %: computed 7.16541 -> 7.0 vs printed 7
+OK   SPRT advantage max %: computed 13.45 -> 13.0 vs printed 13
+OK   parallel significant comparisons: computed 10 -> 10.0 vs printed 10
+OK   parallel advantage min %: computed 7.21399 -> 7.0 vs printed 7
+OK   parallel advantage max %: computed 12.8386 -> 13.0 vs printed 13
+OK   abstract: SPRT/parallel min %: computed 7.16541 -> 7.0 vs printed 7
+OK   abstract: SPRT/parallel max %: computed 13.45 -> 13.0 vs printed 13
+OK   conclusion: 7%-13%: computed 13.45 -> 13.0 vs printed 13
+OK   SPRT + parallel significant (D2/D3, alpha <= 1e-3) out of 16: computed 14 -> 14.0 vs printed 14
+OK   16 = 4 SPRT + 12 parallel comparisons
+OK   stages per genuine claim min: computed 1.16622 -> 1.17 vs printed 1.17
+OK   stages per genuine claim max: computed 1.29277 -> 1.29 vs printed 1.29
+OK   no significant difference on D1
+OK   LLR lower in 9 of 10 D1 splits at both alpha
+OK   envelope families max |diff|: computed 0.00143501 -> 0.0014 vs printed 0.0014
+OK   CI within 0.011 on D1
+OK   CI within 0.006 on D2, D3
+OK   relative variant max |diff|: computed 0.00811667 -> 0.008 vs printed 0.008
+OK   relative variant both directions, extremes at 1e-4 on D2/D3
+OK   MAXMONO D2 1e-4 diff: computed -0.01925 -> -0.019 vs printed -0.019
+OK   MAXMONO CI lo: computed -0.0298756 -> -0.03 vs printed -0.030
+OK   MAXMONO CI hi: computed -0.00862441 -> -0.009 vs printed -0.009
+============================== Conservativeness (Section VI-D, discussion)
+OK   all calibrated designs meet alpha on training
+OK   bootstrap D1 compliance min %: computed 92.7451 -> 93.0 vs printed 93
+OK   bootstrap D1 compliance max %: computed 93.9462 -> 94.0 vs printed 94
+OK   bootstrap D2 compliance %: computed 100 -> 100.0 vs printed 100
+OK   CP D1 min %: computed 82.2884 -> 82.0 vs printed 82
+OK   CP D1 max %: computed 82.5949 -> 83.0 vs printed 83
+OK   CP D2 min %: computed 92.5 -> 92.5 vs printed 92.5
+OK   CP D2 max %: computed 100 -> 100.0 vs printed 100
+OK   uncalibrated D1 min %: computed 37.1875 -> 37.0 vs printed 37
+OK   uncalibrated D1 max %: computed 60.3125 -> 60.0 vs printed 60
+OK   bootstrap D3 min %: computed 65 -> 65.0 vs printed 65
+OK   bootstrap D3 max %: computed 70 -> 70.0 vs printed 70
+OK   CP D3 min %: computed 35 -> 35.0 vs printed 35
+OK   CP D3 max %: computed 55 -> 55.0 vs printed 55
+OK   D3 median FAR/alpha min: computed 0.897265 -> 0.9 vs printed 0.90
+OK   D3 median FAR/alpha max: computed 0.952591 -> 0.95 vs printed 0.95
+OK   benchmark compliance of a correct 95% bound %: computed 87.7603 -> 88.0 vs printed 88
+OK   D3 bootstrap SD min: computed 0.0490276 -> 0.05 vs printed 0.05
+OK   D3 bootstrap SD max: computed 0.127783 -> 0.13 vs printed 0.13
+OK   bootstrap SD matches split-to-split spread (within 0.02 alpha)
+OK   D3 shift proposed min: computed 0.0424494 -> 0.04 vs printed 0.04
+OK   D3 shift proposed max: computed 0.12386 -> 0.12 vs printed 0.12
+OK   D3 shift others max: computed 0.205915 -> 0.21 vs printed 0.21
+OK   D3 shift positive for every method
+OK   no shift on D2
+OK   D1 prediction ratio min: computed 4.99702 -> 5.0 vs printed 5.0
+OK   D1 prediction ratio max: computed 6.57851 -> 6.6 vs printed 6.6
+OK   D3 prediction too low at alpha<=1e-3
+OK   discussion: D1 ratio range: computed 6.57851 -> 6.6 vs printed 6.6
+OK   selected D1 prediction coverage %: computed 100 -> 100.0 vs printed 100
+OK   selected D2 coverage min %: computed 75 -> 75.0 vs printed 75
+OK   selected D2 coverage max %: computed 100 -> 100.0 vs printed 100
+OK   selected D3 coverage 0 at alpha<=1e-3
+OK   selected D3 chains all correlated pairs
+OK   corner-dominance designs: computed 2044 -> 2044.0 vs printed 2044
+OK   all satisfy prediction
+OK   sampled-point dominance share %: computed 88.75 -> 88.75 vs printed 88.75
+OK   sampled-point max excess: computed 0.0055258 -> 0.0055 vs printed 0.0055
+OK   envelope term dominates on D1
+OK   dependence largest on D3
+============================== Security and cost (Section VI-E)
+OK   trait spoof proposed D1: computed 0.855504 -> 0.86 vs printed 0.86
+OK   trait spoof: proposed highest on D1
+OK   trait spoof others D1 min: computed 0.741396 -> 0.74 vs printed 0.74
+OK   trait spoof others D1 max: computed 0.820541 -> 0.82 vs printed 0.82
+OK   trait spoof proposed D2: computed 0.862347 -> 0.86 vs printed 0.86
+OK   trait spoof D2 min: computed 0.828783 -> 0.83 vs printed 0.83
+OK   trait spoof D2 max: computed 0.862347 -> 0.86 vs printed 0.86
+OK   trait spoof proposed D3: computed 0.834942 -> 0.83 vs printed 0.83
+OK   trait spoof D3 min: computed 0.810767 -> 0.81 vs printed 0.81
+OK   trait spoof D3 max: computed 0.855741 -> 0.86 vs printed 0.86
+OK   per-algorithm spoof, parallel fusion D3 min: computed 0.296563 -> 0.3 vs printed 0.30
+OK   per-algorithm spoof, parallel fusion D3 max: computed 0.601302 -> 0.6 vs printed 0.60
+OK   trait spoof: on D1 and D2 every method accepts most attempts of its worst trait
+OK   trait spoof: on D1, D2 and D4 every method accepts most attempts of its worst trait (conclusion)
+OK   reject median stage FAR above 0.99 on D2 and D3 at 1e-3
+OK   median accept FAR min (x1e-4): computed 3.63271 -> 3.6 vs printed 3.6
+OK   median accept FAR max (x1e-4): computed 5 -> 5.0 vs printed 5.0
+OK   min genuine acceptance at FAR 1e-4 %: computed 64.05 -> 64.0 vs printed 64
+OK   impostor stages D1 min: computed 2.79873 -> 2.8 vs printed 2.8
+OK   impostor stages D1 max: computed 2.82808 -> 2.8 vs printed 2.8
+OK   impostor stages D2 min: computed 1.97445 -> 2.0 vs printed 2.0
+OK   impostor stages D2 max: computed 1.99293 -> 2.0 vs printed 2.0
+OK   impostor stages D3 min: computed 1.11217 -> 1.1 vs printed 1.1
+OK   impostor stages D3 max: computed 1.9924 -> 2.0 vs printed 2.0
+OK   reject FAR median D1 1e-3: computed 0.835746 -> 0.84 vs printed 0.84
+OK   reject FAR > 0.1 share %: computed 99.5455 -> 99.5 vs printed 99.5
+OK   mean realized impostor stages exceed kappa by at most 1e-4
+OK   D2 FRR no cap: computed 0.0687333 -> 0.0687 vs printed 0.0687
+OK   D2 FRR kappa 1.2: computed 0.0758333 -> 0.0758 vs printed 0.0758
+OK   D2 SPRT kappa 1.1: computed 0.0843 -> 0.0843 vs printed 0.0843
+OK   D2 GP kappa 1.1: computed 0.0789 -> 0.0789 vs printed 0.0789
+OK   GP lower than SPRT only at the tightest D1 and D2 budgets
+OK   D1 SPRT kappa 1.3: computed 0.0382239 -> 0.0382 vs printed 0.0382
+OK   D1 GP kappa 1.3: computed 0.0281853 -> 0.0282 vs printed 0.0282
+OK   IJIS: stage cap leaves GP trait-spoof acceptance at 0.87-0.88 (D1), 0.86 (D2), 0.83-0.84 (D3): {'D1': [np.float64(0.87), np.float64(0.88)], 'D2': [np.float64(0.86)], 'D3': [np.float64(0.83), np.float64(0.84)]}
+OK   IJIS: Table 6 covers all feasible stage-capped designs
+============================== IJIS revision claims
+OK   IJIS: HYP envelopes are single terms C a^-1
+OK   IJIS: smallest hyperbola constant C_s = 0.002495 > 0.0024
+OK   IJIS: C_s > 1e-3 for all matchers and splits (HYP infeasible at alpha <= 1e-3)
+OK   IJIS: HYP feasible in six D2 splits at 1e-2
+OK   IJIS: P1 root bound within 1e-4 in 39, within 1e-6 in 38
+OK   IJIS: N=1 root gap D1 face C %: computed 5.99293 -> 6.0 vs printed 6.0
+OK   IJIS: N=1 root gap D2 left index %: computed 0.171349 -> 0.17 vs printed 0.17
+OK   IJIS: N=1 needed 18 nodes
+OK   IJIS: P2 best value decrease N=2..5 max %: computed 0.382684 -> 0.4 vs printed 0.4
+OK   IJIS: ... on D1 face C
+OK   IJIS: direct D3 1e-4 CI lo: computed 0.00396693 -> 0.004 vs printed 0.004
+OK   IJIS: direct D3 1e-4 CI hi: computed 0.0367331 -> 0.037 vs printed 0.037
+OK   IJIS: direct search lower in all ten splits
+OK   IJIS: D3 1e-4 FAR/alpha proposed: computed 0.9006 -> 0.9 vs printed 0.90
+OK   IJIS: D3 1e-4 FAR/alpha direct: computed 0.987325 -> 0.99 vs printed 0.99
+OK   IJIS: 59 primary comparisons
+OK   IJIS: global Holm - Marcialis 4 of 6 (D2, D3)
+OK   IJIS: global Holm - SPRT 3 of 4, parallel 6 of 12 (D2, D3, alpha <= 1e-3)
+OK   IJIS: HYP tested in 3 settings only
+OK   IJIS: family has 8 tests where HYP feasible, 7 otherwise
+OK   IJIS: deployed compliance D1 1e-3: computed 8.66667 -> 8.7 vs printed 8.7
+OK   IJIS: deployed compliance D1 1e-2: computed 9.9 -> 9.9 vs printed 9.9
+OK   IJIS: deployed compliance D2 all, D3 5-7
+OK   IJIS: D3 single-matcher 70%, pairs 60-70%
+OK   IJIS: largest corrected t of the shift: computed 1.12779 -> 1.13 vs printed 1.13
+OK   IJIS: D1 1e-3 shift proposed: computed 0.176185 -> 0.18 vs printed 0.18
+OK   IJIS: single-monomial designs within 0.0014: computed 0.00143501 -> 0.0014 vs printed 0.0014
+OK   IJIS: subgradient settings (mu=0 start, step factor 2, patience 15, 2 x 300 iterations)
+OK   IJIS: smallest optimal exponent P1: computed -1.62 -> -1.62 vs printed -1.62
+OK   IJIS: smallest optimal exponent P2: computed -1.48 -> -1.48 vs printed -1.48
+OK   IJIS: D2 bootstrap p95 min: computed 0.814425 -> 0.81 vs printed 0.81
+OK   IJIS: D2 bootstrap p95 max: computed 0.905998 -> 0.91 vs printed 0.91
+OK   IJIS: D3 bootstrap p95 about 1.00
+============================== IJIS v02 claims (title, MIQP, matched FAR, new splits, cross-fitting, D4)
+OK   v08: running title and ESM title follow the title
+OK   v17: title
+OK   v11: tables and figures of the paper first cited in consecutive numerical order (Springer guideline)
+OK   v11: svjour3 default section and float spacing in the manuscript (no layout overrides); MIP spelled out
+OK   v13: six authors, M.-C. Tsai last, in the manuscript and Online Resource 1, with his ITRI institute entry and e-mail
+OK   v02: MIQP N=2 reproduces all 40 optima, max rel. diff 2.54e-14 rounds to 3e-14
+OK   v02: MIQP gap <= 1e-4 (max 9.89e-05) and at most 3 iterations
+OK   v02: MIQP time min: computed 0.604362 -> 0.6 vs printed 0.60
+OK   v02: MIQP time max: computed 1.9252 -> 1.93 vs printed 1.93
+OK   v02: N=3 LR-BB matches MIQP in all 40 (max rel. diff 2.36e-08)
+OK   v02: N=3 max rel. diff (1e-8): computed 2.35597 -> 2.4 vs printed 2.4
+OK   v02: N=3 root bound closes the gap in every instance (max 2.4e-08)
+OK   v02: three terms improve on two in one instance only
+OK   v02: N=3 improvement %: computed 0.258081 -> 0.26 vs printed 0.26
+OK   v02: matched FAR - 59 comparisons, all keep their sign
+OK   v02: matched FAR - significance kept: computed 54 -> 54.0 vs printed 54
+OK   v02: matched FAR - the five lost significance, p to 0.05-0.09
+OK   v02: matched FAR D3 1e-4 direct: computed 0.0181833 -> 0.018 vs printed 0.018
+OK   v02: D4 face_S EER: computed 0.00714286 -> 0.007 vs printed 0.007
+OK   v02: D4 face_S FRR@1e-3: computed 0.0130952 -> 0.013 vs printed 0.013
+OK   v02: D4 li_V EER: computed 0.0817669 -> 0.082 vs printed 0.082
+OK   v02: D4 li_V FRR@1e-3: computed 0.180357 -> 0.18 vs printed 0.180
+OK   v02: D4 ri_V EER: computed 0.05526 -> 0.055 vs printed 0.055
+OK   v02: D4 ri_V FRR@1e-3: computed 0.12381 -> 0.124 vs printed 0.124
+OK   v02: D4 1680 subjects
+OK   v02: D4 impostors 2.8e6: computed 2.82072 -> 2.8 vs printed 2.8
+OK   v02: D4 face-finger genuine corr [-0.01, 0.02]
+OK   v02: D4 L-R genuine corr: computed 0.412845 -> 0.41 vs printed 0.41
+OK   v02: D4 face FRR at 1e-3 quoted in Sect. 6.3
+OK   v02: D4 test halves 840 genuine, 7.0e5 impostors
+OK   v02: YuNet found a face in every image
+OK   v02: 20 new splits of D1-D3, 10 of D4, 70 files
+OK   v02: new splits - Marcialis significant settings: computed 5 -> 5.0 vs printed 5
+OK   v02: Marcialis reduction min %: computed 11.5732 -> 12.0 vs printed 12
+OK   v02: Marcialis reduction max %: computed 36.004 -> 36.0 vs printed 36
+OK   v02: sixth setting p: computed 0.0669665 -> 0.07 vs printed 0.07
+OK   v02: new splits - SPRT/parallel significant of 16: computed 14 -> 14.0 vs printed 14
+OK   v02: SPRT/parallel adv min %: computed 9.00659 -> 9.0 vs printed 9
+OK   v02: SPRT/parallel adv max %: computed 13.2081 -> 13.0 vs printed 13
+OK   v02: pooled abstract ranges 12-36 (Marcialis) and 7-13 (SPRT/parallel)
+OK   v02: 14 of 16 on both sets of splits
+OK   v02: new splits - nothing significant on D1
+OK   v02: direct search significant only on D3 at 1e-4, lower in all 20
+OK   v02: direct D3 1e-4 diff: computed 0.0176917 -> 0.018 vs printed 0.018
+OK   v02: direct CI lo: computed 0.00404513 -> 0.004 vs printed 0.004
+OK   v02: direct CI hi: computed 0.0313382 -> 0.031 vs printed 0.031
+OK   v02: other direct p min: computed 0.311798 -> 0.31 vs printed 0.31
+OK   v02: direct search never significant on original splits or D4
+OK   v02: Marcialis significant at matched FAR, original splits: computed 4 -> 4.0 vs printed 4
+OK   v02: D3 1e-3 matched p: computed 0.0634429 -> 0.06 vs printed 0.06
+OK   v02: Marcialis significant at matched FAR, new splits: computed 5 -> 5.0 vs printed 5
+OK   v02: Marcialis significant with held-out calibration: computed 4 -> 4.0 vs printed 4
+OK   v08: held-out SPRT/parallel significant of 16: computed 13 -> 13.0 vs printed 13
+OK   v02: ... of 16
+OK   v14: Discussion 'three to five of six in the sensitivity analyses' (global Holm original 4, matched original 4, matched new 5, held-out 4, global new boot 5, held-out 3)
+OK   v14: discussion - three to five of six
+OK   v02: matched FAR new splits - comparisons: computed 82 -> 82.0 vs printed 82
+OK   v02: ... kept sign: computed 80 -> 80.0 vs printed 80
+OK   v02: ... kept significance: computed 77 -> 77.0 vs printed 77
+OK   v02: matched FAR direct D3 1e-4 on 19 splits
+OK   v02: matched FAR new splits - direct D3 1e-4 p: computed 0.108225 -> 0.11 vs printed 0.11
+OK   v02: D4 matched FAR - proposed not lower than decision-level rules at alpha>=1e-3; only sum fusion significant
+OK   v02: most D4 baselines met alpha in fewer halves (17 of 21)
+OK   v02: D4 proposed stages min: computed 1.02083 -> 1.02 vs printed 1.02
+OK   v02: D4 proposed stages max: computed 1.05349 -> 1.05 vs printed 1.05
+OK   v02: D4 proposed FRR min: computed 0.00229762 -> 0.0023 vs printed 0.0023
+OK   v02: D4 proposed FRR max: computed 0.00416667 -> 0.0042 vs printed 0.0042
+OK   v02: D4 SPRT/LLR/LogReg min: computed 0.000714286 -> 0.0007 vs printed 0.0007
+OK   v02: D4 SPRT/LLR/LogReg max: computed 0.00113095 -> 0.0011 vs printed 0.0011
+OK   v02: D4 decision-level rules alpha>=1e-3 min: computed 0.00113095 -> 0.0011 vs printed 0.0011
+OK   v02: D4 decision-level max: computed 0.002 -> 0.002 vs printed 0.0020
+OK   v02: D4 proposed higher than every decision-level rule at alpha>=1e-3
+OK   v02: D4 one error: computed 0.00119048 -> 0.0012 vs printed 0.0012
+OK   v02: D4 only sum fusion significant (1e-3, 1e-4), proposed lower
+OK   v02: D4 sum 1e-3: computed 0.0171429 -> 0.0171 vs printed 0.0171
+OK   v02: D4 sum 1e-4: computed 0.0388095 -> 0.0388 vs printed 0.0388
+OK   v02: D4 SPRT and LLR never worse than proposed
+OK   v02: D4 - only sum fusion significant (Discussion)
+OK   v02: D4 face C_s min (1e-4): computed 4.79836 -> 4.8 vs printed 4.8
+OK   v02: D4 face C_s max (1e-4): computed 8.14445 -> 8.1 vs printed 8.1
+OK   v02: D4 HYP feasible in all splits at 1e-3, infeasible at 1e-4
+OK   v02: D4 HYP 1e-3 FRR: computed 0.00741071 -> 0.0074 vs printed 0.0074
+OK   v08: abstract - D4 only sum fusion differs significantly from the proposed design (['P0-Parallel'])
+OK   v02: conclusion - proposed higher mean FRR than most serial rules on D4
+OK   v02: D4 - all serial rules except HYP below 0.005 (not stated in the text since v18)
+OK   v02: boot D2 19 of 20
+OK   v02: boot D1 about 16 of 20 ([15.96, 15.96])
+OK   v02: boot D3 14 to 17 of 20
+OK   v02: boot D4 min of 10: computed 8.13333 -> 8.1 vs printed 8.1
+OK   v02: boot D4 max of 10: computed 9.13333 -> 9.1 vs printed 9.1
+OK   v08: xfit deployed D2 all splits, D3 17-20 of 20 ([17.0, 19.0, 20.0]), D1 11.1 and 12.7 of 20, D4 5.5-9.2 of 10
+OK   v08: xfit compliance among deployed D1 min %: computed 91.2682 -> 91.0 vs printed 91
+OK   v08: ... D1 max %: computed 94.3451 -> 94.0 vs printed 94
+OK   v08: ... D3 min %: computed 94.1176 -> 94.0 vs printed 94
+OK   v08: ... D3 max 100%, D2 and D4 all
+OK   v08: compliant design over all splits D1 min %: computed 50.5197 -> 51.0 vs printed 51
+OK   v08: ... D1 max %: computed 59.776 -> 60.0 vs printed 60
+OK   v08: ... D3 min %: computed 80 -> 80.0 vs printed 80
+OK   v08: ... D4 min %: computed 55 -> 55.0 vs printed 55
+OK   v08: ... D4 max %: computed 92.3333 -> 92.0 vs printed 92
+OK   v08: ... D3 max and D2 all 100%
+OK   v02: expected compliance bootstrap %: computed 0.877624 -> 0.88 vs printed 0.88
+OK   v02: expected compliance cross-fitted %: computed 0.910386 -> 0.91 vs printed 0.91
+OK   v02: boot D1/D3 compliance min %: computed 70 -> 70.0 vs printed 70
+OK   v02: boot D1/D3 compliance max %: computed 85 -> 85.0 vs printed 85
+OK   v08: abstract compliance 70-95 (boot, new splits and D4: 70.0-95.0); held-out deployed 55-100, compliant 91-100
+OK   v02: boot below 88% on D1, D3 and D4 at 1e-3 only
+OK   v02: held-out FAR/alpha min: computed 0.415357 -> 0.42 vs printed 0.42
+OK   v02: held-out FAR/alpha max: computed 0.850354 -> 0.85 vs printed 0.85
+OK   v02: boot FAR/alpha min: computed 0.730529 -> 0.73 vs printed 0.73
+OK   v02: boot FAR/alpha max: computed 0.920552 -> 0.92 vs printed 0.92
+OK   v02: SPRT/fusion compliance boot min %: computed 60 -> 60.0 vs printed 60
+OK   v02: SPRT/fusion compliance held-out min %: computed 70 -> 70.0 vs printed 70
+OK   v02: SPRT/fusion compliance max 100% under both
+OK   v09: parallel fusion always deployed under held-out calibration
+OK   v08: xfit cost D2 min %: computed 1.15415 -> 1.0 vs printed 1
+OK   v08: xfit cost D2 max %: computed 2.08729 -> 2.0 vs printed 2
+OK   v08: xfit cost D3 min %: computed 2.58139 -> 3.0 vs printed 3
+OK   v08: xfit cost D3 max %: computed 3.56944 -> 4.0 vs printed 4
+OK   v08: xfit cost D1 min %: computed 67.2871 -> 67.0 vs printed 67
+OK   v08: xfit cost D1 max %: computed 78.3819 -> 78.0 vs printed 78
+OK   v08: xfit cost D1 abs min: computed 0.00493845 -> 0.005 vs printed 0.005
+OK   v08: xfit cost D1 abs max: computed 0.00747382 -> 0.007 vs printed 0.007
+OK   v08: xfit cost D4 min %: computed 46.5649 -> 47.0 vs printed 47
+OK   v08: xfit cost D4 max %: computed 88.413 -> 88.0 vs printed 88
+OK   v12: conclusion - held-out FRR cost on D1 and D4
+OK   v08: xfit cost D4 max abs: computed 0.00229546 -> 0.0023 vs printed 0.0023
+OK   v02: D4 face spoof proposed: computed 0.963471 -> 0.96 vs printed 0.96
+OK   v02: D4 face spoof others min: computed 0.89944 -> 0.9 vs printed 0.90
+OK   v02: D4 face spoof others max: computed 0.980872 -> 0.98 vs printed 0.98
+OK   v02: D4 sum fusion right-index spoof: computed 0.816463 -> 0.82 vs printed 0.82
+OK   v02: D4 sum fusion face spoof low
+OK   v02: D4 face genuine z median: computed 6.62219 -> 6.6 vs printed 6.6
+OK   v02: D4 finger z min: computed 17.5976 -> 18.0 vs printed 18
+OK   v02: D4 finger z max: computed 22.1158 -> 22.0 vs printed 22
+OK   v02: splits computed on both machines: computed 7 -> 7.0 vs printed 7
+OK   v02: the seven are those named
+OK   v02: one split differs in 3 of 1484 designs, test rates identical
+OK   v02: 44 files from the PC = 36 of 40 new D2/D3 splits + 8 D4 splits
+============================== IJIS v04: repositioning, MIQP rationale, declarations, MLP baseline
+OK   v04: exact-dual LR-BB time min (MIQP rationale): computed 0.511785 -> 0.51 vs printed 0.51
+OK   v04: exact-dual LR-BB time max: computed 1.45983 -> 1.46 vs printed 1.46
+OK   v04: MIQP rationale names the solver and the slack cardinality constraint
+OK   v17: positioning in the Introduction, the Discussion and the Conclusion (continuation of the constant-product design; no claim of a lower FRR than score-accumulating methods)
+OK   v04: first-person plural for the authors' own earlier work
+OK   v04: declarations filled (funding, competing interests, code URL, contributions)
+OK   v17: use of generative AI declared in Sect. 5.4 (label sec:stats): tool, period, extent, and the authors' review, verification and rewriting
+OK   v04: MLP architecture and training in text = code
+OK   v04: two to four scores per claim ([4, 2, 2, 3])
+OK   v04: all 100 MLP runs on the PC finished (100)
+OK   v04: MLP vs proposed, D2/D3 bootstrap, rel. min %: computed 7.15001 -> 7.0 vs printed 7
+OK   v04: ... rel. max %: computed 13.7006 -> 14.0 vs printed 14
+OK   v04: ... 12 settings, all significant, MLP lower in every split
+OK   v04: MLP vs proposed, D2 held-out, rel. min %: computed 10.849 -> 11.0 vs printed 11
+OK   v04: ... rel. max %: computed 14.1426 -> 14.0 vs printed 14
+OK   v04: ... all three D2 held-out settings significant
+OK   v04: MLP within 0.0035 of LLR fusion in these 15 settings (max 0.00350)
+OK   v04: only significant MLP-LLR difference: D2, original splits, alpha 1e-4, MLP lower
+OK   v04: ... MLP FRR: computed 0.0885 -> 0.0885 vs printed 0.0885
+OK   v04: ... LLR FRR: computed 0.092 -> 0.092 vs printed 0.0920
+OK   v04: D1, MLP mean FRR between LLR fusion and the proposed design in all 6 settings
+OK   v04: D4, MLP never higher than the proposed design in any split
+OK   v04: no significant MLP difference on D1 and D4
+OK   v08: D3 held-out: no significant difference from proposed or LLR; MLP lower in 16/17, 18/19, 19/20 ([[16, 17], [18, 19], [19, 20]])
+OK   v04: D3 held-out outlier split, MLP FRR at 1e-3: computed 0.333333 -> 0.33 vs printed 0.33
+OK   v04: ... MLP FRR at 1e-4: computed 0.507667 -> 0.51 vs printed 0.51
+OK   v04: ... LLR FRR at 1e-3: computed 0.149333 -> 0.15 vs printed 0.15
+OK   v04: ... LLR FRR at 1e-4: computed 0.245333 -> 0.25 vs printed 0.25
+OK   v04: ... ratios 2.23, 2.07 are about two; same split is the worst at 1e-3; next-worst split below 0.30 at 1e-4
+OK   v04: MLP FAR compliance min %: computed 70 -> 70.0 vs printed 70
+OK   v04: MLP FAR compliance max %: computed 100 -> 100.0 vs printed 100
+OK   v17: MLP fusion is a secondary baseline: one sentence each in Sects. 5.3 and 6.3, details in Online Resource 1, Sect. S8
+============================== IJIS v05: mathematical review, data review, journal compliance
+OK   v05: corner set includes (x_1, y_0) and (x_(K+1), y_K) as in Sect. 3.3 (code corners [np.float64(0.167), np.float64(0.333), np.float64(0.5), np.float64(0.667), np.float64(0.833)])
+OK   v05/v08: Prop. 1 stated on (0, x_(K+1)] for k = 0..K, with the bound for every threshold of positive FAR; step (iii) is a bound
+OK   v05: Prop. 5 early-stop bound (1 - eps) U in text and code
+OK   v05: P2 dual reference, node description, d_mu, midpoint q, J splits
+OK   v05: staircase drawn with where='pre' (corners close each level)
+OK   v05: parallel fusion stages per genuine claim 2.00-4.00 (Table 3)
+OK   v05: D1 order of Table 7 is one of three orders selected in three splits each (3; top [3, 3, 3, 2])
+OK   v05: relative-error variant D3 1e-4 CI low: computed 0.000231543 -> 0.0002 vs printed 0.0002
+OK   v05: ... CI high: computed 0.0129685 -> 0.013 vs printed 0.0130
+OK   v05: reference list in Springer basic style (no '?.', no final period, full author list of chen2025, dated online document)
+OK   v05: declarations (ethics, consent to participate, consent for publication, data URLs) and ESM description
+OK   v05: US spelling
+OK   v14/v16: release v1.3.1 (commit, Zenodo DOI) plus the unreleased further scripts cited in Code availability, ESM S5 and the reference list; v1.3.0 and v1.2.0 commits recorded; v1.0.0 Zenodo DOI kept in ESM S5; no wording that presupposes an earlier submission
+OK   v05: logarithmic change of variables (no z overload); tolerance of the certificate stated
+============================== IJIS v06: reference audit of 2026-10-09
+OK   v06: [rastogi2026] cites the corrected version with its correction notice (DOI 10.3390/math14091428)
+OK   v06: [bssr1] uses the current NIST address (iad/btg) and no old image-group address remains
+OK   v07: [iso19795] cites the corrected version 2024-09 of ISO/IEC 19795-1:2021
+============================== IJIS v08: review of 2026-10-09 (M1-M8)
+OK   v08: settings of the proposed design (subset x split x alpha): computed 190 -> 190.0 vs printed 190
+OK   v08: settings in which fold B narrowed the tied best fold-A orders: computed 43 -> 43.0 vs printed 43
+OK   v08: settings in which fold B excluded all best fold-A orders: computed 12 -> 12.0 vs printed 12
+OK   v08: realized FAR at the cap, min over both analyses: computed 0.783747 -> 0.78 vs printed 0.78
+OK   v08: ... max: computed 1 -> 1.0 vs printed 1.00
+OK   v08: ... original splits min (S15 caption): computed 0.829165 -> 0.83 vs printed 0.83
+OK   v08: lowest realized FAR at the cap on D2
+OK   v08: article states HiGHS 1.12.0 bundled with SciPy 1.17.1
+INFO running environment HiGHS 1.12.0 / SciPy 1.18.1 differs from that of the article (1.12.0 / 1.17.1); environment information only, not counted as a check
+OK   v08: D4 face-only FRR at 0.01: computed 0.00690476 -> 0.0069 vs printed 0.0069
+OK   v08: D4 face-only FRR at 0.001: computed 0.0132143 -> 0.0132 vs printed 0.0132
+OK   v08: D4 face-only FRR at 0.0001: computed 0.0271429 -> 0.0271 vs printed 0.0271
+OK   v08: D4 face-only met alpha in 7 of 10 at each alpha
+OK   v08: D4 face + one finger FRR min: computed 0.00204365 -> 0.002 vs printed 0.0020
+OK   v08: ... max: computed 0.00583333 -> 0.0058 vs printed 0.0058
+OK   v08: D4 selected designs lower than face-only in all ten splits, significant (unadjusted) at alpha <= 1e-3 only ([0.0002, 0.0026, 0.1005])
+OK   v08: D4 selected designs stages per genuine claim min: computed 1.02083 -> 1.02 vs printed 1.02
+OK   v08: ... max: computed 1.05349 -> 1.05 vs printed 1.05
+OK   v08: sim - designs checked for the Lemma: computed 11999 -> 11999.0 vs printed 11999
+OK   v08: sim - Lemma held in every design
+OK   v08: sim - prediction >= population FRR for every two-stage design under independence
+OK   v08: sim - conservativeness factor min (rho 0, alpha 1e-3): computed 6.29232 -> 6.3 vs printed 6.3
+OK   v08: ... max: computed 8.81843 -> 8.8 vs printed 8.8
+OK   v08: sim - rho 0.8, N 500, bound held %: computed 63.75 -> 64.0 vs printed 64
+OK   v08: sim - rho 0.8, N 1500, bound held %: computed 97.5 -> 97.5 vs printed 97.5
+OK   v08: sim - bootstrap population coverage min %: computed 93.5 -> 93.5 vs printed 93.5
+OK   v08: sim - ... max %: computed 100 -> 100.0 vs printed 100
+OK   v08: sim - coverage under independence min %: computed 98.5 -> 98.5 vs printed 98.5
+OK   v08: sim - lowest coverage at N 1500, rho >= 0.6 ([0.935, 0.937, 0.94, 0.95])
+OK   v08: sim - mean population FAR/alpha min: computed 0.654098 -> 0.65 vs printed 0.65
+OK   v08: ... max: computed 0.917554 -> 0.92 vs printed 0.92
+OK   v08: sim - held-out deployed min %: computed 95 -> 95.0 vs printed 95
+OK   v08: sim - held-out deployed max %: computed 100 -> 100.0 vs printed 100
+OK   v08: sim - held-out compliance min %: computed 94 -> 94.0 vs printed 94
+OK   v08: sim - held-out compliance max %: computed 100 -> 100.0 vs printed 100
+OK   v08: sim - settings (N 500 with 200 replicates, N 1500 with 100; rho 0-0.8; impostor rho/3)
+OK   v08: sim - population FRR of matcher 1 at FAR 1e-3: computed 0.181473 -> 0.18 vs printed 0.18
+OK   v08: sim - population FRR of matcher 2 at FAR 1e-3: computed 0.0793041 -> 0.08 vs printed 0.08
+OK   v08: sensitivity paper variant reproduces E3b and the published Holm decisions exactly
+OK   v08: sens - feasible designs (paper): computed 6665 -> 6665.0 vs printed 6665
+OK   v08: sens - threshold changed min %: computed 54.2513 -> 54.0 vs printed 54
+OK   v08: sens - threshold changed max %: computed 61.1814 -> 61.0 vs printed 61
+OK   v08: sens - mean |dFAR| min: computed 0.0117412 -> 0.012 vs printed 0.012
+OK   v08: sens - mean |dFAR| max: computed 0.0190385 -> 0.019 vs printed 0.019
+OK   v08: sens - max |dFAR|: computed 0.278093 -> 0.28 vs printed 0.28
+OK   v08: sens - feasibility changed min: computed 48 -> 48.0 vs printed 48
+OK   v08: sens - feasibility changed max: computed 102 -> 102.0 vs printed 102
+OK   v08: sens - designs: computed 8560 -> 8560.0 vs printed 8560
+OK   v08: sens - proposed met alpha min (of 80): computed 67.5682 -> 67.6 vs printed 67.6
+OK   v08: sens - proposed met alpha max: computed 68.6515 -> 68.7 vs printed 68.7
+OK   v08: sens - proposed met alpha paper: computed 66.5667 -> 66.6 vs printed 66.6
+OK   v08: sens - Holm decisions kept min: computed 56 -> 56.0 vs printed 56
+OK   v08: sens - Holm kept max: computed 59 -> 59.0 vs printed 59
+OK   v08: sens - changed decisions on D3 with Holm p 0.045-0.064 ([0.045, 0.045, 0.045, 0.06, 0.064])
+OK   v08: sens - floor binds, all feasible proposed designs %: computed 25.1672 -> 25.0 vs printed 25
+OK   v08: sens - floor binds, selected %: computed 20.5161 -> 21.0 vs printed 21
+OK   v08: sens - floor most often on D2 at 1e-2 and D1, never on D3 ({('face_x_face', 0.0001): 0.0, ('face_x_face', 0.001): 0.0, ('face_x_face', 0.01): 0.0, ('fing_x_face', 0.001): 0.442, ('fing_x_face', 0.01): 0.3, ('fing_x_fing', 0.0001): 0.1, ('fing_x_fing', 0.001): 0.0, ('fing_x_fing', 0.01): 0.8})
+OK   v08: sens - no floor: largest FRR reduction: computed 0.0012 -> 0.0012 vs printed 0.0012
+OK   v08: sens - no floor: largest reduction on D2 1e-2 and FRR never higher
+OK   v08: sens - no floor: met alpha: computed 66.5667 -> 66.6 vs printed 66.6
+OK   v08: sens - no floor: Holm kept: computed 58 -> 58.0 vs printed 58
+OK   v08: Lemma - stage thresholds checked: computed 5485 -> 5485.0 vs printed 5485
+OK   v08: Lemma held at all of them
+OK   v08: Lemma - zero-FAR thresholds: computed 28 -> 28.0 vs printed 28
+============================== IJIS v09: fold-A-only control and presentation-attack sensitivity
+OK   v09: control - designs compared: computed 19550 -> 19550.0 vs printed 19550
+OK   v09: control - feasibility identical in every design, thresholds before the final stage identical
+OK   v09: control - feasible designs: computed 15050 -> 15050.0 vs printed 15050
+OK   v09: control - rates differing: computed 2 -> 2.0 vs printed 2
+OK   v09: control - the 2 differing designs are on D1 and differ by one genuine comparison ([(17, 129, 1.0), (27, 129, 1.0)])
+OK   v09: control - fold-A-only FAR/alpha min: computed 0.558583 -> 0.56 vs printed 0.56
+OK   v09: control - fold-A-only FAR/alpha max: computed 0.886338 -> 0.89 vs printed 0.89
+OK   v09: control - D1 met min: computed 17.1141 -> 17.1 vs printed 17.1
+OK   v09: control - D1 met max: computed 17.1917 -> 17.2 vs printed 17.2
+OK   v09: control - D3 met min: computed 16 -> 16.0 vs printed 16
+OK   v09: control - D3 met max: computed 18 -> 18.0 vs printed 18
+OK   v09: control - D2 met min: computed 19 -> 19.0 vs printed 19
+OK   v09: control - D2 met max: computed 20 -> 20.0 vs printed 20
+OK   v09: control - D4 met min: computed 8.33333 -> 8.3 vs printed 8.3
+OK   v09: control - D4 met max: computed 9.16667 -> 9.2 vs printed 9.2
+OK   v09: control - D1/D3 below the 91% benchmark at every alpha
+OK   v09: control - combinations with every tied order deployed: computed 147 -> 147.0 vs printed 147
+OK   v09: control - met fold A only there: computed 140.283 -> 140.3 vs printed 140.3
+OK   v09: control - met held-out there: computed 144.2 -> 144.2 vs printed 144.2
+OK   v09: control - met bootstrap there: computed 129.147 -> 129.1 vs printed 129.1
+OK   v09: control - added by re-setting on fold B where all deployed: computed 3.91667 -> 3.9 vs printed 3.9
+OK   v09: control - parallel fusion: held-out never more compliant than fold A only
+OK   v09: control - compliant design over all 190 combinations (foldA) %: computed 90.2925 -> 90.0 vs printed 90
+OK   v09: control - compliant design over all 190 combinations (boot) %: computed 85.8893 -> 86.0 vs printed 86
+OK   v09: control - compliant design over all 190 combinations (xfit) %: computed 83.4259 -> 83.0 vs printed 83
+OK   v09: control - combinations of the proposed design: computed 190 -> 190.0 vs printed 190
+OK   v09: control - selections compared: computed 1710 -> 1710.0 vs printed 1710
+OK   v09: control - selections differing: computed 1 -> 1.0 vs printed 1
+OK   v09: control - fold A only D1/D3 compliance min %: computed 80 -> 80.0 vs printed 80
+OK   v09: control - ... max %: computed 90 -> 90.0 vs printed 90
+OK   v09: control - combinations with no held-out design: computed 12 -> 12.0 vs printed 12
+OK   v09: control - met fold A only there: computed 6.375 -> 6.4 vs printed 6.4
+OK   v09: control - D3: four combinations without held-out design, none met
+OK   v09: control - parallel fusion held-out pooled min %: computed 86.3158 -> 86.0 vs printed 86
+OK   v09: control - ... held-out max %: computed 90.5263 -> 91.0 vs printed 91
+OK   v09: control - ... fold A min %: computed 90 -> 90.0 vs printed 90
+OK   v09: control - ... fold A max %: computed 91.0526 -> 91.0 vs printed 91
+OK   v14: all-split unweighted fold-A-only cost (v13: 48%-78%) no longer quoted
+OK   v09/v17: control - arm described in Sect. 5.2 and in Online Resource 1, Sect. S7 (specified after the results were known; deploys whenever fold A yields a design)
+OK   v09: control - fold A yields a proposed design in every combination
+============================== IJIS v12: deployment-conditional estimand, control by category, tie-break sensitivity
+OK   v12: held-out FRR of every method = deployment-weighted mean over splits (95 settings)
+OK   v12: Table 7 held-out FRR and FAR/alpha are deployment-weighted means
+OK   v12: reviewer table - D1 0.001 FRR: computed 0.0185812 -> 0.0186 vs printed 0.0186
+OK   v12: reviewer table - D1 0.001 FAR/alpha: computed 0.470057 -> 0.47 vs printed 0.47
+OK   v12: reviewer table - D1 0.01 FRR: computed 0.0112389 -> 0.0112 vs printed 0.0112
+OK   v12: reviewer table - D1 0.01 FAR/alpha: computed 0.72601 -> 0.73 vs printed 0.73
+OK   v12: reviewer table - D4 0.0001 FRR: computed 0.00692641 -> 0.0069 vs printed 0.0069
+OK   v12: reviewer table - D4 0.0001 FAR/alpha: computed 0.415357 -> 0.42 vs printed 0.42
+OK   v12: reviewer table - D4 0.001 FRR: computed 0.00489175 -> 0.0049 vs printed 0.0049
+OK   v12: reviewer table - D4 0.001 FAR/alpha: computed 0.774251 -> 0.77 vs printed 0.77
+OK   v12: reviewer table - D4 0.01 FRR: computed 0.00393551 -> 0.0039 vs printed 0.0039
+OK   v12: reviewer table - D4 0.01 FAR/alpha: computed 0.793491 -> 0.79 vs printed 0.79
+OK   v12: change of held-out FRR by the weighting, min %: computed -8.47804 -> -8.5 vs printed -8.5
+OK   v12: ... max %: computed 10.36 -> 10.4 vs printed 10.4
+OK   v12: ... only on D1 and D4
+OK   v12: Holm decisions of the held-out comparisons identical under both estimands (82 of 82)
+OK   v12/v17: estimand and weighted paired test described in Sects. 5.2 and 5.4 and defined in Online Resource 1, Sect. S6
+OK   v12: categories from p_deploy: all 147, some 31, none 12
+OK   v12: all-deployed fold A met: computed 140.283 -> 140.3 vs printed 140.3
+OK   v12: all-deployed held-out met: computed 144.2 -> 144.2 vs printed 144.2
+OK   v12: all-deployed FAR/alpha fold A: computed 0.757313 -> 0.76 vs printed 0.76
+OK   v12: all-deployed FAR/alpha held-out: computed 0.744701 -> 0.74 vs printed 0.74
+OK   v12: all-deployed FRR fold A: computed 0.0966546 -> 0.0967 vs printed 0.0967
+OK   v12: all-deployed FRR held-out: computed 0.0971313 -> 0.0971 vs printed 0.0971
+OK   v12: partly - deployed (expected): computed 15.1924 -> 15.2 vs printed 15.2
+OK   v12: partly - met fold A: computed 13.1273 -> 13.1 vs printed 13.1
+OK   v12: partly - met held-out: computed 14.3091 -> 14.3 vs printed 14.3
+OK   v12: partly - withheld: computed 15.8076 -> 15.8 vs printed 15.8
+OK   v12: partly - withheld met fold A: computed 11.7701 -> 11.8 vs printed 11.8
+OK   v12: none - met fold A: computed 6.375 -> 6.4 vs printed 6.4
+OK   v12: none - FAR/alpha fold A: computed 0.915244 -> 0.92 vs printed 0.92
+OK   v12: withheld designs met alpha (fold A) %: computed 65.2522 -> 65.0 vs printed 65
+OK   v12: deployed designs met alpha (fold A) %: computed 94.5856 -> 95.0 vs printed 95
+OK   v12: categories add up
+OK   v12: paired FAR/alpha mean diff min: computed -0.035984 -> -0.04 vs printed -0.04
+OK   v12: paired FAR/alpha mean diff max: computed 0.0156313 -> 0.02 vs printed 0.02
+OK   v12: CI half-width min: computed 0.0661071 -> 0.07 vs printed 0.07
+OK   v12: CI half-width max: computed 0.375359 -> 0.38 vs printed 0.38
+OK   v12: paired FRR |diff| max: computed 0.00212281 -> 0.0021 vs printed 0.0021
+OK   v12: D4 FRR identical in every split at 1e-2 and 1e-3 (held-out vs fold A only)
+OK   v12: every paired CI contains zero (11 settings x 2 quantities)
+OK   v12: R2 wording - no upper-bound claim on calibration optimism; descriptive framing; reviewer's suggested statement
+OK   v12: D1 deployed 7-16 and 9-16 of 20; D4 4-10 of 10; D2/D3 fixed
+OK   v14: possible deployment ranges D1 7-18 and 9-17 of 20, D4 4-10 of 10, D2/D3 fixed
+OK   v12: D1 1e-3 FRR q05: computed 0.0160875 -> 0.016 vs printed 0.016
+OK   v12: D1 1e-3 FRR q95: computed 0.021411 -> 0.021 vs printed 0.021
+OK   v12: all Holm decisions agree, share of draws % (Monte Carlo; v14 reports the exact value): computed 52 -> 52.0 vs printed 52
+OK   v12: disagreements only on D3 1e-4, sum fusion and SPRT ([['face_x_face', 0.0001, 'P0-Parallel'], ['face_x_face', 0.0001, 'S3-SPRT']])
+OK   v12: D3 1e-4 sum fusion significant share % (Monte Carlo): computed 0.52 -> 0.52 vs printed 0.52
+OK   v12: D3 1e-4 SPRT significant share % (Monte Carlo): computed 0.768 -> 0.77 vs printed 0.77
+OK   v12: at most two decisions differ per draw -> 11 to 13 of 16
+OK   v14: no decision on D1 or D4 changed in any of the 1000 draws
+OK   v12: sim fractional bootstrap replicates: computed 13 -> 13.0 vs printed 13
+OK   v12: sim held-out replicates with a fractional deployment probability: computed 38 -> 38.0 vs printed 38
+OK   v12: sim replicates per arm: computed 3000 -> 3000.0 vs printed 3000
+OK   v16: sim held-out replicates with a fractional outcome (deployment or compliance share): computed 42 -> 42.0 vs printed 42
+OK   v12: sim fractional replicates stated in Online Resource 1, Sect. S4
+OK   v12: simulation scope stated (N, orders, alpha; not D1 folds, 64 orders, 1e-4)
+OK   v12/v14: Wilson intervals approximate (coverage may fall below the nominal level near one); fractional outcomes do not narrow them (S22 caption, Sect. S4, Sect. 6.5)
+OK   v12: minor wording items revised
+OK   v12: scope of the fixed procedures and of the later changes stated
+============================== IJIS v14: FRR cost on one set of splits, exact tie-break analysis, certificates, wording
+OK   v14: S27 held-out and bootstrap FRRs equal the deployment-weighted means of Sect. 6.4 (T_fresh_selected)
+OK   v14: S27 decomposition adds up (held-out - boot = (held-out - fold A only) + (fold A only - boot))
+OK   v14: S27 held-out - fold A only equals Table S25(b) (FRR)
+OK   v14: held-out - boot p min: computed 0.180024 -> 0.18 vs printed 0.18
+OK   v14: held-out - boot p max: computed 0.727754 -> 0.73 vs printed 0.73
+OK   v14: D1 1e-3 held-out - boot: computed 0.00747382 -> 0.0075 vs printed 0.0075
+OK   v14: ... CI low: computed -0.00837806 -> -0.0084 vs printed -0.0084
+OK   v14: ... CI high: computed 0.0233257 -> 0.0233 vs printed 0.0233
+OK   v14: D1 1e-3 halving CI low: computed -0.0134292 -> -0.0134 vs printed -0.0134
+OK   v14: ... halving CI high: computed 0.0288214 -> 0.0288 vs printed 0.0288
+OK   v14: ... re-setting CI low: computed -0.00623081 -> -0.0062 vs printed -0.0062
+OK   v14: ... re-setting CI high: computed 0.00578629 -> 0.0058 vs printed 0.0058
+OK   v14: fold A only - boot D2/D3 min %: computed 0.958529 -> 1.0 vs printed 1
+OK   v14: ... D2/D3 max %: computed 2.80968 -> 3.0 vs printed 3
+OK   v14: ... D1/D4 min %: computed 44.2748 -> 44.0 vs printed 44
+OK   v14: ... D1/D4 max %: computed 88.413 -> 88.0 vs printed 88
+OK   v14: held-out - fold A only max |abs|: computed 0.00212281 -> 0.0021 vs printed 0.0021
+OK   v14: ... rel min %: computed -1.18201 -> -1.0 vs printed -1
+OK   v14: ... rel max %: computed 2.13839 -> 2.0 vs printed 2
+OK   v14: no FRR increase significant, every CI of the three differences contains zero
+OK   v14: causal wording of v13 removed
+OK   v14: D3 1e-4 sum fusion significant, exact: computed 0.5 -> 0.5 vs printed 0.50
+OK   v14: D3 1e-4 SPRT significant, exact: computed 0.75 -> 0.75 vs printed 0.75
+OK   v14: exact enumeration - decisions vary only on D3 at 1e-4 among D2 and D3
+OK   v14: 13, 12, 11 significant with probabilities 0.50, 0.25, 0.25 ({'0': '0.500000', '1': '0.250000', '2': '0.250000'})
+OK   v14: D3 1e-4 - 16 equally likely tie outcomes ([('LR-P1-N2', 25), ('S3-SPRT', 25), ('S3-SPRT', 28), ('S4-Direct', 10)])
+OK   v14: seed 25 tied proposed orders FRR low: computed 0.28 -> 0.28 vs printed 0.280
+OK   v14: ... high: computed 0.288667 -> 0.289 vs printed 0.289
+OK   v14: D4 1e-4 sum fusion untested probability: computed 0.125 -> 0.125 vs printed 0.125
+OK   v14: D4 1e-4 untested probability max among non-significant: computed 0.536458 -> 0.54 vs printed 0.54
+OK   v14: D4 1e-3 HYP untested probability: computed 0.55 -> 0.55 vs printed 0.55
+OK   v14: sum fusion at 1e-4 the only significant held-out comparison on D4
+OK   v14: D3 1e-4 held-out Holm p sum fusion: computed 0.0410876 -> 0.041 vs printed 0.041
+OK   v14: ... SPRT: computed 0.0240909 -> 0.024 vs printed 0.024
+OK   v14: 82 tested comparisons per calibration ([82, 82])
+OK   v14: Holm across settings - Marcialis 5 (boot) and 3 (held-out), SPRT/fusion 9 of 16 with either ({'boot': 9, 'xfit': 9})
+OK   v14: direct search on D3 1e-4 not significant across settings (p 0.72)
+OK   v14: SPRT/fusion 9 of 16 across settings on the original splits as well (Sect. 6.3)
+OK   v14: smallest J_eff of a tested held-out comparison: computed 4.91102 -> 4.91 vs printed 4.91
+OK   v14: tests require five splits with w_j > 0 (code)
+OK   v14: MONO CI half-width D2/D3 max %: computed 4.97135 -> 5.0 vs printed 5
+OK   v14: MONO CI half-width D1 1e-3 %: computed 10.993 -> 11.0 vs printed 11
+OK   v14: MONO CI half-width D1 1e-2 %: computed 33.6036 -> 34.0 vs printed 34
+OK   v14: certificates - original 80 of 80, new splits and D4 376 of 380; incomplete: D1 3, D4 1
+OK   v14: incomplete certificates - smallest gap %: computed 0.0182822 -> 0.02 vs printed 0.02
+OK   v14: ... largest gap %: computed 0.158796 -> 0.16 vs printed 0.16
+OK   v14: incomplete certificates - one to four open leaves ([1, 1, 1, 4])
+OK   v14: every envelope dominates all training corners; every refit reproduces the stored single-stage designs
+OK   v14: Sect. 6.2 - 4 of 460 envelopes not certified within the tolerance
+OK   v14: calibration data - boot max FAR/alpha 0.94, held-out fold B max 0.92
+OK   v14: smallest n with (1 - alpha)^n <= 0.05 at alpha = 1e-3: computed 2995 -> 2995.0 vs printed 2995
+OK   v14: subject-disjoint impostor comparisons in fold B of D2: computed 750 -> 750.0 vs printed 750
+OK   v14: monomial near-equality restricted to the two larger subsets (abstract, intro, related work, conclusion)
+OK   v14: ethics statement matches the D4 build (identity name and BSSR1 subject index kept locally)
+OK   v14: timing conditions as implemented (one process at a time; BLAS threads not restricted by launch.sh)
+OK   v14: no 'single core' claim and no 'conservative' Wilson wording remain
+OK   v14: notation - d_j and m_j not used for counts in the ESM, K not used for J_eff, eta for the spoof cap, n for simulated subjects
+OK   v14: terms - selected / deployed / deployable defined; tie-averaged defined; conditional and per-split compliance
+OK   v14: IAPAR as a score-level analogue; BPCER named; Akhtar et al. reconciled
+OK   v14: new references cited (Kish, Brown et al., Calafiore et al., Akhtar et al., Tong et al.) and SciPy issue number
+OK   v14: certificate qualifier in intro and conclusion
+OK   v14: tests use the tie-averaged per-split values; weighted mean is a ratio of expectations
+OK   v15: MIQP confirmation scoped to the 40 solver instances; Type 3 font avoided; minus signs in Tables 5 and S6
+OK   v15: ablation 60 bins FRR change: computed 0.000772201 -> 0.0008 vs printed 0.0008
+OK   v15: ablation 240 bins FRR change: computed -0.0015444 -> -0.0015 vs printed -0.0015
+OK   v15: bins differences not significant (Wilcoxon)
+OK   v15: held-out cost D1 abs min: computed 0.00493845 -> 0.0049 vs printed 0.0049
+OK   v15: held-out cost D1 abs max: computed 0.00747382 -> 0.0075 vs printed 0.0075
+OK   v14: Table 5 row and Table 6 columns
+OK   v09: attack - lambda = 1 reproduces Table 8 exactly
+OK   v09: attack - lambda = 0 gives a zero-effort FAR <= alpha-level
+OK   v09: attack - FRR without PAD equals the test FRR of the selected designs (D1-D3: E3b; D4: E3fresh, splits 2-9 evaluated on the PC)
+OK   v09: D4 spoof files - PC rows used for splits 2-9; only the SPRT of splits 4 and 7 differed between the machines
+OK   v09: attack - D1 proposed at lambda 0.25: computed 0.384803 -> 0.385 vs printed 0.385
+OK   v09: attack - D1 others at 0.25 min: computed 0.147942 -> 0.148 vs printed 0.148
+OK   v09: attack - D1 others at 0.25 max: computed 0.243644 -> 0.244 vs printed 0.244
+OK   v09: attack - D1 proposed most exposed at every lambda > 0, margin decreasing ([0.141, 0.101, 0.053, 0.035])
+OK   v09: attack - D4 proposed at 0.75: computed 0.924262 -> 0.924 vs printed 0.924
+OK   v09: attack - D4 others at 0.75 min: computed 0.751255 -> 0.751 vs printed 0.751
+OK   v09: attack - D4 others at 0.75 max: computed 0.917195 -> 0.917 vs printed 0.917
+OK   v09: attack - D2/D3 Marcialis and symmetric at least as exposed as proposed; D2 parallel least exposed (lambda < 1)
+OK   v09: attack - shift 0.5 sd min: computed 0.870669 -> 0.87 vs printed 0.87
+OK   v09: attack - shift 0.5 sd max: computed 0.999664 -> 1.0 vs printed 1.00
+OK   v09: Sect. 6.6 - at least 0.87 of the shifted artifacts on D1, D2, D4 (in %): computed 87.0669 -> 87.0 vs printed 87
+OK   v09: attack - PAD costs every serial design less FRR than every parallel fusion on D1, D2 and D4
+OK   v09: attack - PAD reduces in proportion to APCER (ratio 0.1960-0.2000 at APCER 0.2)
+OK   v09: attack - PAD 0.2 min: computed 0.147611 -> 0.15 vs printed 0.15
+OK   v09: attack - PAD 0.2 max: computed 0.194213 -> 0.19 vs printed 0.19
+OK   v09: attack - D1 LR-P1-N2 FRR without PAD: computed 0.0117117 -> 0.0117 vs printed 0.0117
+OK   v09: attack - D1 LR-P1-N2 FRR with PAD: computed 0.0230255 -> 0.023 vs printed 0.0230
+OK   v09: attack - D2 LR-P1-N2 FRR without PAD: computed 0.0686167 -> 0.0686 vs printed 0.0686
+OK   v09: attack - D2 LR-P1-N2 FRR with PAD: computed 0.0788982 -> 0.0789 vs printed 0.0789
+OK   v09: attack - D4 LR-P1-N2 FRR without PAD: computed 0.00240675 -> 0.0024 vs printed 0.0024
+OK   v09: attack - D4 LR-P1-N2 FRR with PAD: computed 0.0126922 -> 0.0127 vs printed 0.0127
+OK   v09: attack - D1 P1-LLR FRR without PAD: computed 0.0023166 -> 0.0023 vs printed 0.0023
+OK   v09: attack - D1 P1-LLR FRR with PAD: computed 0.0319488 -> 0.0319 vs printed 0.0319
+OK   v09: attack - D2 P1-LLR FRR without PAD: computed 0.0636667 -> 0.0637 vs printed 0.0637
+OK   v09: attack - D2 P1-LLR FRR with PAD: computed 0.0822997 -> 0.0823 vs printed 0.0823
+OK   v09: attack - D4 P1-LLR FRR without PAD: computed 0.000714286 -> 0.0007 vs printed 0.0007
+OK   v09: attack - D4 P1-LLR FRR with PAD: computed 0.0303941 -> 0.0304 vs printed 0.0304
+OK   v09: acquisitions - proposed genuine min (D1, D2, D4): computed 1.03282 -> 1.03 vs printed 1.03
+OK   v09: acquisitions - ... genuine max: computed 1.16622 -> 1.17 vs printed 1.17
+OK   v09: acquisitions - ... impostor min: computed 1.97979 -> 1.98 vs printed 1.98
+OK   v09: acquisitions - ... impostor max: computed 2.47346 -> 2.47 vs printed 2.47
+OK   v09: attack - D3 single trait: one acquisition per claim for every method
+============================== IJIS format checks
+OK   IJIS: abstract has 250 words (150-250)
+OK   IJIS: 6 keywords (4-6)
+OK   IJIS: tab:s-calib is S2 in ESM_1
+OK   IJIS: tab:s-decomp is S6 in ESM_1
+OK   IJIS: tab:s-abl is S11 in ESM_1
+OK   v18: ESM cites main Table 8 (spoof) correctly; the stage-budget table is Table S31 and the decomposition table is Table S6 of the ESM
+OK   v17: ESM cites main Tables 3 (data), 4 (product), 5 (solver), 6 (system), 7 (compliance) correctly
+OK   v17: section, proposition, equation and figure numbers of the paper that Online Resource 1 quotes
+OK   IJIS: Fig. 1 artwork refers to the GP as (3)
+OK   v08: ESM Sect. S1/S4/S5 cited from main text exist
+OK   v08: new ESM tables S20-S22
+OK   v04: MLP table is S19 in ESM_1
+OK   v09: new ESM tables S23 (fold-A control) and S24 (attack sensitivity)
+OK   v12: new ESM tables S25 (fold-A control by category) and S26 (tie-break sensitivity), cited in the main text
+OK   v09/v17: main text cites Table S24 and lists Tables S1-S30, Table S31 and Sects. S6-S11
+OK   v17: new ESM sections S6-S11 and items S29-S31, Fig. S2, as cited in the main text
+============================== IJIS v16: first-submission wording and added disclosures
+OK   v16: envelope searches of the new splits and D4: computed 380 -> 380.0 vs printed 380
+OK   v16: searches that ended at the root: computed 335 -> 335.0 vs printed 335
+OK   v16: ... the same searches closed the root gap within epsilon
+OK   v16: root gap above epsilon: computed 45 -> 45.0 vs printed 45
+OK   v16: ... on D1: computed 27 -> 27.0 vs printed 27
+OK   v16: ... on D4: computed 16 -> 16.0 vs printed 16
+OK   v16: ... on D3: computed 2 -> 2.0 vs printed 2
+OK   v16: ... none on D2
+OK   v16: root gap above 1%: computed 22 -> 22.0 vs printed 22
+OK   v16: largest number of nodes: computed 804 -> 804.0 vs printed 804
+OK   v16: D1 new splits, LLR fusion lower than the proposed design at 1e-3 (splits): computed 20 -> 20.0 vs printed 20
+OK   v16: ... at 1e-2 (splits): computed 18 -> 18.0 vs printed 18
+OK   v16: ... neither significant after Holm
+OK   v16: simulation, lowest compliance share %: computed 93.5 -> 93.5 vs printed 93.5
+OK   v16: ... from 100 replicates
+OK   v16: ... Wilson interval, lower end %: computed 86.8836 -> 87.0 vs printed 87
+OK   v16: ... Wilson interval, upper end %: computed 96.898 -> 97.0 vs printed 97
+OK   v16: all shares at n_s = 1500 rest on 100 replicates
+OK   v16: symmetric-rejection grid as stated
+OK   v16: direct-search budgets as stated (log-spaced accept budgets up to alpha plus a zero budget, reject budgets from alpha to 0.95; 20 and 10 values of each, two sweeps)
+OK   v16: LLR fusion sums per-matcher log-likelihood ratios (marginal densities, estimated as for the SPRT)
+OK   v16: recovered threshold placed immediately above the excluded impostor score, -inf if none is excluded (thr_for_far and thr_for_far_conf)
+OK   v16: the bases of the relative differences (Marcialis rule; proposed design against the SPRT and parallel fusion) are the higher mean FRRs
+OK   v16: wording - training system FRR; assumption of non-separable training scores; held-out threshold outside the step-(iii) argument; repetition, not replication
+OK   v16: Table S15 marks with note c exactly the cells with fewer than ten splits reaching the matched FAR (HYP on D2 at 1e-2: six; direct search on D1 at 1e-3: nine)
+OK   v16: Table S16 caption says 'Comparison repeated'; Table S28 caption defines U for the root gap
+============================== IJIS v17: test of the constant-product model, comparison with the constant-product design, deployment rules
+OK   v17: T_hyp_product holds 11 matchers on all subjects and their 10 training halves
+OK   v17: EER and FRR at FAR <= 1e-3 of T_hyp_product equal those of T_datasets (11 matchers)
+OK   v17: largest corner product of the training halves equals the constant of the fitted hyperbola (80 fits of D1-D3 in E1, 30 of D4)
+OK   v17: C_s > 0.0024 on every training half of the BSSR1 subsets D1-D3 (min 0.002495)
+OK   v17: squared EER above 1e-3 on all 80 training halves of the D1-D3 matchers (min 0.001502)
+OK   v17: T_hyp_product (all subjects) recomputed from the processed scores for 9 of the 11 matchers
+OK   v17: corner-product ratio over [1e-4, 1e-1], min: computed 99.5608 -> 100.0 vs printed 100
+OK   v17: corner-product ratio, max: computed 285.849 -> 286.0 vs printed 286
+OK   v17: ratio 100-286 in the Introduction and the Conclusion
+OK   v17: ratio 100-286 in the Conclusion
+OK   v17: log-log slope, min: computed -0.309708 -> -0.31 vs printed -0.31
+OK   v17: log-log slope, max: computed -0.148717 -> -0.15 vs printed -0.15
+OK   v17: the product at a FAR of 0.1 exceeds the squared EER for every matcher
+OK   v17: the product grows with the FAR at the four tabulated FARs for every matcher
+OK   v17: C_s / EER^2, BSSR1 matchers, min: computed 1.91373 -> 1.9 vs printed 1.9
+OK   v17: C_s / EER^2, BSSR1 matchers, max: computed 3.64041 -> 3.6 vs printed 3.6
+OK   v17: C_s / EER^2, SFace: computed 10.3592 -> 10.0 vs printed 10
+OK   v17: overstatement at FAR 1e-3, BSSR1 matchers, min: computed 4.24328 -> 4.2 vs printed 4.2
+OK   v17: overstatement at FAR 1e-3, BSSR1 matchers, max: computed 9.94231 -> 9.9 vs printed 9.9
+OK   v17: overstatement at FAR 1e-3, SFace: computed 40.3607 -> 40.0 vs printed 40
+OK   v17: Introduction rounds the overstatement to 4-10 (40 for SFace); Discussion: at least fourfold
+OK   v17: C_s/a exceeds one below a FAR of C_s (cap of the overstatement in the script)
+OK   v17: training halves, ratio min: computed 81.5224 -> 82.0 vs printed 82
+OK   v17: training halves, ratio max: computed 349.283 -> 349.0 vs printed 349
+OK   v17: training halves, slope min: computed -0.337887 -> -0.34 vs printed -0.34
+OK   v17: training halves, slope max: computed -0.125277 -> -0.13 vs printed -0.13
+OK   v17: Table 4 has one row per matcher and is cited with Table S29
+OK   v17: the proposed design exists in every split of every subset at every requirement (bootstrap calibration, original and new splits, D4)
+OK   v17: no constant-product design in any order or split at alpha <= 1e-3 on D1-D3 on the new splits either (bootstrap calibration; 1600 designs, 20 seeds)
+OK   v17: constant-product design at alpha = 1e-2 exists in [10, 6, 10] original and [20, 10, 20] new splits (D1, D2, D3)
+OK   v17: HYP/proposed FRR ratio on the new splits, min: computed 1.09218 -> 1.1 vs printed 1.1
+OK   v17: HYP/proposed FRR ratio on the new splits, max: computed 6.10698 -> 6.1 vs printed 6.1
+OK   v17: abstract - constant-product designs had 1.1-6.0 times the FRR at FAR 1e-2 (original splits, as Table 6)
+OK   v17: proposed lower than HYP in all 26 original and 50 new splits in which both existed (bootstrap calibration)
+OK   v17: difference from HYP significant on D2 on both sets of splits (Holm p < 0.01)
+OK   v17: D1 and D3, unadjusted p, min: computed 0.0117194 -> 0.012 vs printed 0.012
+OK   v17: D1 and D3, unadjusted p, max: computed 0.0661932 -> 0.066 vs printed 0.066
+OK   v17: D1 and D3, no Holm p below 0.05
+OK   v17: held-out calibration - proposed lower than HYP in 39 of the 40 splits in which both were deployed; significant on D2 only
+OK   v17: held-out calibration - HYP deployed in two of the 20 D1 splits at alpha = 1e-3
+OK   v17: ... with a test FRR of: computed 0.168919 -> 0.17 vs printed 0.17
+OK   v17: D4 HYP FRR at 1e-2: computed 0.00401786 -> 0.004 vs printed 0.0040
+OK   v17: D4 proposed FRR at 1e-2: computed 0.00229762 -> 0.0023 vs printed 0.0023
+OK   v17: D4 proposed FRR at 1e-3: computed 0.00240675 -> 0.0024 vs printed 0.0024
+OK   v17: D4 - differences from HYP not significant (unadjusted p >= 0.05 at 1e-2 and 1e-3); HYP infeasible at 1e-4 with the bootstrap calibration
+OK   v17: Intro, Discussion and Conclusion scope the HYP comparison to the BSSR1 subsets and the bootstrap calibration
+OK   v17: compliant designs under the three rules recomputed from the stored runs (190 combinations: 158.51, 172.68, 183.68)
+OK   v17: rule 'strict' - compliant designs of 190: computed 158.509 -> 158.5 vs printed 158.5
+OK   v17: rule 'strict' - in %: computed 83.4259 -> 83.4 vs printed 83.4
+OK   v17: rule 'tie' - compliant designs of 190: computed 172.676 -> 172.7 vs printed 172.7
+OK   v17: rule 'tie' - in %: computed 90.8822 -> 90.9 vs printed 90.9
+OK   v17: rule 'fallback' - compliant designs of 190: computed 183.676 -> 183.7 vs printed 183.7
+OK   v17: rule 'fallback' - in %: computed 96.6717 -> 96.7 vs printed 96.7
+OK   v17: Sect. 6.4 rounds these shares to 83%, 91% and 97%; Discussion: 97%
+OK   v17: the rule of the paper in T_deploy_rules equals the held-out columns of Table 7 (T_fresh_compliance)
+OK   v17: fold B breaks ties - deployed in 17 and 18 of 20 on D1 and in 10, 10 and 7 of 10 on D4
+OK   v17: per-split compliance on D1, rule of the paper, min %: computed 50.5197 -> 51.0 vs printed 51
+OK   v17: ... rule of the paper, max %: computed 59.776 -> 60.0 vs printed 60
+OK   v17: ... fold B breaks ties, min %: computed 77.381 -> 77.0 vs printed 77
+OK   v17: ... fold B breaks ties, max %: computed 81 -> 81.0 vs printed 81
+OK   v17: fallback rule deploys a design in every split
+OK   v17: fallback, per-split compliance D1 min %: computed 91 -> 91.0 vs printed 91
+OK   v17: fallback, per-split compliance D1 max %: computed 92.381 -> 92.0 vs printed 92
+OK   v17: fallback, D3 min %: computed 90 -> 90.0 vs printed 90
+OK   v17: fallback, D3 max and D2, D4 at 100%
+OK   v17: largest change of the mean test FRR, fallback against the rule of the paper: computed 0.00434706 -> 0.0043 vs printed 0.0043
+OK   v17: ... on D3 at 1e-4 (0.2864 and 0.2907)
+OK   v17: the fallback rule is the order selection as first implemented - fold B narrows the tied best fold-A orders in 43 combinations and replaces all of them by a worse fold-A order in 12
+OK   v17: status of the deployment rules stated (tie-breaking rule specified after the results were known; fallback rule = first implementation); the strict rule stays primary
+OK   v17: Discussion - smallest share of splits with a deployed design under the rule of the paper, %: computed 55 -> 55.0 vs printed 55
+OK   v17/v19: Sect. 6.3, 6.4 and 6.6 summarize analyses whose figures the checks above verify; the figures no longer repeated in the main text stand in Online Resource 1
+OK   v17: FRR cost of the held-out calibration, D2 and D3, min %: computed 1.15415 -> 1.0 vs printed 1
+OK   v17: ... D2 and D3, max %: computed 3.56944 -> 4.0 vs printed 4
+OK   v17: ... D1 and D4, min %: computed 46.5649 -> 47.0 vs printed 47
+OK   v17: ... D1 and D4, max %: computed 88.413 -> 88.0 vs printed 88
+OK   v17: ... D1 and D4, largest absolute increase: computed 0.00747382 -> 0.0075 vs printed 0.0075
+OK   v17: global Holm on the original splits - SPRT and parallel fusion significant in 9 of the 16 comparisons (3 of 4 and 6 of 12)
+OK   v18: Holm decisions changed by the Monte Carlo error of the bootstrap, at most: computed 3 -> 3.0 vs printed 3
+OK   v18: statements moved out of the main text stand in Online Resource 1 (Sects. S1, S2, S4, S11)
+OK   v17: every table, section, proposition, equation and figure number of the paper quoted in Online Resource 1 exists ({'tab:': ['3', '4', '5', '6', '7', '8'], 'sec:': ['3.5', '4.1', '4.4', '5.2', '5.3', '5.4', '6.1', '6.2', '6.3', '6.4', '6.5', '6.6'], 'prop:': ['1', '4'], 'eq:': ['3', '6', '7'], 'fig:': []})
+OK   v17: every table, section and figure of Online Resource 1 cited in the paper exists (24 tables, sections ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11'], figures ['S1', 'S2'])
+OK   v18: the paper has Tables 1-8 and Figs. 1-4 and its main text ends on or before page 20 (label sec:endbody)
+OK   v17: no label of the paper is referenced from Online Resource 1 and no citation command is used there
+============================== IJIS v19: gain over the best single matcher (also at matched FAR), matcher invocations, FRR with a presentation-attack detector
+OK   v19: T_single_matcher.csv equals the recomputation from the per-split result files (19 settings: FRR of both designs, reduction, splits lower, p, Holm, invocations, FAR/alpha, halves meeting alpha)
+OK   v19: the selected design has the lower test FRR than the best single matcher in every split of every setting (original 80/80, new 160/160, D4 30/30)
+OK   v19: FRR reduction against the best single matcher, D1, min %: computed 89.2815 -> 89.0 vs printed 89
+OK   v19: ... D1, max %: computed 92.9779 -> 93.0 vs printed 93
+OK   v19: FRR reduction against the best single matcher, D2, min %: computed 41.3777 -> 41.0 vs printed 41
+OK   v19: ... D2, max %: computed 50.1657 -> 50.0 vs printed 50
+OK   v19: FRR reduction against the best single matcher, D3, min %: computed 7.67017 -> 8.0 vs printed 8
+OK   v19: ... D3, max %: computed 24.5239 -> 25.0 vs printed 25
+OK   v19: ... D4, min %: computed 66.7241 -> 67.0 vs printed 67
+OK   v19: ... D4, max %: computed 84.6491 -> 85.0 vs printed 85
+OK   v19: ... all subsets, min % (abstract, Introduction, Conclusion): computed 7.67017 -> 8.0 vs printed 8
+OK   v19: ... all subsets, max %: computed 92.9779 -> 93.0 vs printed 93
+OK   v19: Introduction states the same range
+OK   v19: Discussion - reduction where two fingers or two traits are combined (D1, D2, D4), min %: computed 41.3777 -> 41.0 vs printed 41
+OK   v19: ... max %: computed 92.9779 -> 93.0 vs printed 93
+OK   v19: largest Holm-adjusted p of the 16 settings of D1-D3 (eight per set of splits): computed 0.0107364 -> 0.011 vs printed 0.011
+OK   v19: all 16 settings of D1-D3 significant; D4 significant at alpha <= 1e-3 only
+OK   v19: the best single matcher is the right index on D2 and on D1 (face C in some splits at 1e-2), face C on D3 and SFace on D4
+OK   v19: invocations of the selected proposed designs equal those of T_rev_system / T_fresh_system
+OK   v19: invocations per genuine claim, proposed, D1-D3, original and new splits, min: computed 1.09256 -> 1.09 vs printed 1.09
+OK   v19: ... max: computed 1.30348 -> 1.3 vs printed 1.30
+OK   v19: ... D1-D4, min (abstract): computed 1.02083 -> 1.02 vs printed 1.02
+OK   v19: ... D1-D4, max: computed 1.30348 -> 1.3 vs printed 1.30
+OK   v19: invocations of the Marcialis rule, D1-D3, min: computed 1.4079 -> 1.41 vs printed 1.41
+OK   v19: ... max: computed 1.87897 -> 1.88 vs printed 1.88
+OK   v19: the proposed design invokes fewer matchers than the Marcialis rule in every setting (16 of D1-D3, 3 of D4)
+OK   v19: parallel fusion invokes two (D2, D3) or four (D1) matchers per claim
+OK   v19: mean test FAR / alpha of the single-matcher designs, D1-D3, min: computed 0.480381 -> 0.48 vs printed 0.48
+OK   v19: ... max: computed 0.934659 -> 0.93 vs printed 0.93
+OK   v19: mean test FAR / alpha of the selected designs, D1-D3, min: computed 0.730529 -> 0.73 vs printed 0.73
+OK   v19: ... max: computed 0.960454 -> 0.96 vs printed 0.96
+OK   v19: settings of D1-D3 in which the single-matcher designs met alpha in at least as many test halves: computed 15 -> 15.0 vs printed 15
+OK   v19: every stored single-stage design is reproduced on its test half in the matched-FAR rows (690 designs of D1-D4; the D2 rows were computed where the D2 scores are stored)
+OK   v19: the matched test FAR of a single matcher never exceeds alpha, and its matched FRR is at most its deployed FRR whenever the deployed test FAR is at most alpha
+OK   v19: T_single_matched.csv equals the recomputation from the matched-FAR rows and from T_rev_matchedfar / T_fresh_matchedfar (19 settings)
+OK   v19: matched FAR - the selected design is lower in every split in which its matched FAR can be reached (239 of 240 on D1-D3, 29 of 30 on D4)
+OK   v19: ... the two excluded splits are named in Online Resource 1
+OK   v19: matched FAR - FRR reduction, D1, min %: computed 89.3269 -> 89.0 vs printed 89
+OK   v19: ... D1, max %: computed 92.913 -> 93.0 vs printed 93
+OK   v19: matched FAR - FRR reduction, D2, min %: computed 42.2606 -> 42.0 vs printed 42
+OK   v19: ... D2, max %: computed 50.0099 -> 50.0 vs printed 50
+OK   v19: matched FAR - FRR reduction, D3, min %: computed 5.3479 -> 5.0 vs printed 5
+OK   v19: ... D3, max %: computed 24.3013 -> 24.0 vs printed 24
+OK   v19: matched FAR - FRR reduction, D4, min %: computed 64.7126 -> 65.0 vs printed 65
+OK   v19: ... D4, max %: computed 85.8156 -> 86.0 vs printed 86
+OK   v19: matched FAR - significant settings of D1-D3 (Holm): computed 15 -> 15.0 vs printed 15
+OK   v19: ... the exception is D3 at 1e-4 of the original splits
+OK   v19: ... its Holm-adjusted p: computed 0.134034 -> 0.13 vs printed 0.13
+OK   v19: matched FAR - D4 significant at alpha <= 1e-3 only
+OK   v19: matched-FAR rows of the single matchers recomputed from the processed scores for D1, D3, D4
+OK   v19: per-split detection rows - ten splits and eight methods per subset, means equal to T_spoof_sens
+OK   v19: T_pad_frr.csv equals the recomputation from the per-split rows (paired differences, p, splits lower / higher)
+OK   v19: test FRR of the proposed design with the detector, D1: computed 0.0230255 -> 0.023 vs printed 0.0230
+OK   v19: test FRR of the proposed design with the detector, D2: computed 0.0788982 -> 0.0789 vs printed 0.0789
+OK   v19: test FRR of the proposed design with the detector, D4: computed 0.0126922 -> 0.0127 vs printed 0.0127
+OK   v19: test FRR of parallel fusion with the detector, D1, min: computed 0.0319488 -> 0.0319 vs printed 0.0319
+OK   v19: ... D1, max: computed 0.052179 -> 0.0522 vs printed 0.0522
+OK   v19: test FRR of parallel fusion with the detector, D2, min: computed 0.0814829 -> 0.0815 vs printed 0.0815
+OK   v19: ... D2, max: computed 0.0822997 -> 0.0823 vs printed 0.0823
+OK   v19: test FRR of parallel fusion with the detector, D4, min: computed 0.0303941 -> 0.0304 vs printed 0.0304
+OK   v19: ... D4, max: computed 0.0463347 -> 0.0463 vs printed 0.0463
+OK   v19: with the detector the proposed design has a lower mean FRR than every parallel fusion rule on D1, D2 and D4, in at least nine of the ten splits for each rule; on D3 it is higher than each (abstract: three of four sets)
+OK   v19: ... stated in Sect. 6.6, the Discussion and the Conclusion
+OK   v19: BPCER above which the proposed design has the lower mean FRR than all three fusion rules, D1 (linear interpolation between BPCER 0 and 0.01): computed 0.00512879 -> 0.005 vs printed 0.005
+OK   v19: BPCER above which the proposed design has the lower mean FRR than all three fusion rules, D2 (linear interpolation between BPCER 0 and 0.01): computed 0.0069112 -> 0.007 vs printed 0.007
+OK   v19: BPCER above which the proposed design has the lower mean FRR than all three fusion rules, D4 (linear interpolation between BPCER 0 and 0.01): computed 0.000872658 -> 0.001 vs printed 0.001
+OK   v19: ... equal to the column breakeven_bpcer of T_pad_frr.csv; stated in Online Resource 1
+OK   v19: without the detector LLR fusion has the lower mean FRR on D1, D2 and D4
+OK   v19: the margin on D2 is 0.003 for each fusion rule (-0.0027, -0.0034, -0.0026)
+OK   v19: SPRT with the detector, D1: computed 0.0211643 -> 0.0212 vs printed 0.0212
+OK   v19: SPRT with the detector, D2: computed 0.0743696 -> 0.0744 vs printed 0.0744
+OK   v19: SPRT with the detector, D4: computed 0.0137291 -> 0.0137 vs printed 0.0137
+OK   v19: ... the SPRT is lower than the proposed design on D1 and D2 and higher on D4
+OK   v19: paired difference to parallel fusion with the detector, D1, smallest: computed 0.00892326 -> 0.009 vs printed 0.009
+OK   v19: ... D1, largest: computed 0.0291534 -> 0.029 vs printed 0.029
+OK   v19: paired difference to parallel fusion with the detector, D2, smallest: computed 0.00258473 -> 0.003 vs printed 0.003
+OK   v19: ... D2, largest: computed 0.00340148 -> 0.003 vs printed 0.003
+OK   v19: paired difference to parallel fusion with the detector, D4, smallest: computed 0.0177019 -> 0.018 vs printed 0.018
+OK   v19: ... D4, largest: computed 0.0336425 -> 0.034 vs printed 0.034
+OK   v19: unadjusted p of these differences, D1, min: computed 0.00432576 -> 0.004 vs printed 0.004
+OK   v19: ... D1, max: computed 0.179125 -> 0.18 vs printed 0.18
+OK   v19: ... D2, min: computed 0.0308502 -> 0.03 vs printed 0.03
+OK   v19: ... D2, max: computed 0.132046 -> 0.13 vs printed 0.13
+OK   v19: ... D4, all below 0.001
+OK   v19: on D3 the detector raises every FRR by 0.008-0.009 (0.0081-0.0086) and leaves the ranking unchanged
+OK   v19: Sect. 6.3 - held-out calibration or Holm across the 82 comparisons: Marcialis advantage in 3 to 5 of six settings, SPRT and parallel fusion better in 9 to 13 of 16 comparisons
+OK   v19: pointers repaired after statements moved to Online Resource 1 (step-(i) floor, grid spacing, subgradient step rule, single tie-break, benchmark)
+OK   v19: Table 1 compares the paper with the constant-product design, the subgradient fit and a monomial envelope; the mixed-integer formulation is treated in Sect. 6.2
+OK   v19: the comparisons added in this version are flagged as added after the other results were known (Sect. 5.2, Sect. 6.3, Online Resource 1)
+OK   v19: limits kept beside the advantages (abstract, Introduction, Discussion, Conclusion)
+OK   v19: Table S32 of Online Resource 1 is the comparison with the best single matcher and is cited as such in the paper
+============================== Ablations (Section VI-F)
+OK   sampled-point dominance FRR: computed 0.00965251 -> 0.0097 vs printed 0.0097
+OK   main FRR (uncalibrated): computed 0.00926641 -> 0.0093 vs printed 0.0093
+OK   FAR-range restriction FRR: computed 0.0432432 -> 0.0432 vs printed 0.0432
+============================== Generated tables are current
+OK   main-paper table bodies unchanged after regeneration
+OK   supplementary tables unchanged after regeneration
+
+936 checks passed, 0 failed, 1 environment notes (INFO)

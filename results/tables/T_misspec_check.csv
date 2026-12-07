@@ -1,0 +1,9 @@
+dataset,alpha,n_splits,flagged,failed,flagged_and_failed,flagged_not_failed,source
+face_x_face,0.0001,10.0,10.0,10.0,10.0,0.0,"misspec_check.py: E3b LR-P1-N2 rows of the selected orders (T_rev_selected), tie-averaged"
+face_x_face,0.001,10.0,10.0,10.0,10.0,0.0,"misspec_check.py: E3b LR-P1-N2 rows of the selected orders (T_rev_selected), tie-averaged"
+face_x_face,0.01,10.0,0.0,0.0,0.0,0.0,"misspec_check.py: E3b LR-P1-N2 rows of the selected orders (T_rev_selected), tie-averaged"
+fing_x_face,0.001,10.0,0.0,0.0,0.0,0.0,"misspec_check.py: E3b LR-P1-N2 rows of the selected orders (T_rev_selected), tie-averaged"
+fing_x_face,0.01,10.0,0.0,0.0,0.0,0.0,"misspec_check.py: E3b LR-P1-N2 rows of the selected orders (T_rev_selected), tie-averaged"
+fing_x_fing,0.0001,10.0,2.0,2.5,2.0,0.0,"misspec_check.py: E3b LR-P1-N2 rows of the selected orders (T_rev_selected), tie-averaged"
+fing_x_fing,0.001,10.0,0.0,0.0,0.0,0.0,"misspec_check.py: E3b LR-P1-N2 rows of the selected orders (T_rev_selected), tie-averaged"
+fing_x_fing,0.01,10.0,0.0,0.0,0.0,0.0,"misspec_check.py: E3b LR-P1-N2 rows of the selected orders (T_rev_selected), tie-averaged"

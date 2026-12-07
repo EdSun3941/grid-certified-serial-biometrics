@@ -85,6 +85,11 @@ def main():
         if col not in st: st[col] = np.nan
     for _, g in st[st.p_corr_t.notna()].groupby(["dataset", "alpha", "calib"]):
         st.loc[g.index, "p_holm"] = holm(g.p_corr_t.values)
+    # v14 (simulated review of v13, stats A2): sensitivity analysis with Holm correction across all tested primary
+    # comparisons of one calibration (new splits of D1-D3 and D4 together), as done for the original splits
+    st["p_holm_global"] = np.nan
+    for _, g in st[st.p_corr_t.notna()].groupby("calib"):
+        st.loc[g.index, "p_holm_global"] = holm(g.p_corr_t.values)
     st["source"] = src; st.to_csv(f"{OUT}/T_fresh_stats.csv", index=False)
     # compliance of the deployed (selected) proposed designs: original ten splits (E3b) + fresh splits
     old = pd.read_csv(f"{OUT}/T_rev_selected.csv"); old = old[old.method == MAIN].assign(calib="boot", split_set="original 0-9")

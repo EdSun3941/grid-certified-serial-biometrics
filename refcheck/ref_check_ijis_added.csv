@@ -1,0 +1,8 @@
+key,verified,source,notes
+rodrigues2009,yes,https://api.crossref.org/works/10.1016/j.jvlc.2009.01.010,"J. Visual Languages & Computing 20(3):169-179, 2009; authors Rodrigues, Ling, Govindaraju"
+johnson2010,yes,https://api.crossref.org/works/10.1109/WIFS.2010.5711469,"2010 IEEE WIFS, pp. 1-5; authors Johnson, Tan, Schuckers"
+biggio2012,yes,https://api.openalex.org/works/doi:10.1049/iet-bmt.2011.0012,"IET Biometrics 1(1):11-24, 2012 (Crossref rate-limited; OpenAlex record; abstract read to confirm the 'worst-case too pessimistic' statement)"
+wild2016,yes,https://api.crossref.org/works/10.1016/j.patcog.2015.08.007,"Pattern Recognition 50:17-25, 2016; authors Wild, Radu, Chen, Ferryman"
+iso30107,yes,https://www.iso.org/standard/79520.html,"ISO/IEC 30107-3:2023, edition 2 (2017 edition withdrawn)"
+neumaier2004,yes,https://api.crossref.org/works/10.1007/s10107-003-0433-3,"Math. Program. 99(2):283-296, 2004; authors Neumaier, Shcherbina"
+hsiao_affiliation,yes,https://management.ntu.edu.tw/en/IM/faculty/teacher/sn/372,"Chiu-Han Hsiao; Research Center for Information Technology Innovation, Academia Sinica; chiuhanhsiao@citi.sinica.edu.tw"

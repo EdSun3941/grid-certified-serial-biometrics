@@ -4,8 +4,10 @@ Per training size N, genuine correlation rho_g and alpha: coverage of the popula
 coverage, mean population FAR / alpha, how often the step-(iii) prediction bounds the population FRR and the joint
 training FRR, and how often it bounds the training FRR under the product of the per-matcher training distributions
 (Lemma, Proposition 1).  v12: the coverage of a replicate is tie-averaged and can be fractional; the Wilson interval
-treats it as a Bernoulli outcome, which is conservative because an outcome in [0, 1] with mean p has variance at most
-p(1 - p); the number of replicates with a fractional outcome is reported (frac_reps, xfit_frac_reps).
+treats it as a Bernoulli outcome; because an outcome in [0, 1] with mean p has variance at most p(1 - p), this does not make
+the interval narrower than for Bernoulli outcomes, but the Wilson interval itself is approximate and can undercover for
+shares near one.  The number of replicates with a fractional outcome is reported (frac_reps; held-out arm:
+xfit_frac_reps = fractional deployment probability, xfit_frac_outcome_reps = fractional deployment or compliance share).
 Output: results/tables/T_sim.csv"""
 import glob, numpy as np, pandas as pd
 R = "../results"; OUT = f"{R}/tables"
@@ -50,7 +52,9 @@ def main():
             okx = ((xs.far_pop <= a) & dep).astype(float); k_x = float((wx * okx).sum())
             lo2, hi2 = wilson(k_x, n_dep)
             yd = (wx * dep).groupby(xs.rep).sum(); xfrac = int(((yd > 1e-12) & (yd < 1 - 1e-12)).sum())
-            row.update(xfit_frac_reps=xfrac, xfit_reps=int(x.rep.nunique()), xfit_deployed=n_dep / x.rep.nunique(), xfit_cov_deployed=k_x / n_dep if n_dep else np.nan,
+            yo = (wx * okx).groupby(xs.rep).sum()      # v16: share of the tied orders that are deployed and compliant
+            xfrac_out = int((((yd > 1e-12) & (yd < 1 - 1e-12)) | ((yo > 1e-12) & (yo < 1 - 1e-12))).sum())
+            row.update(xfit_frac_reps=xfrac, xfit_frac_outcome_reps=xfrac_out, xfit_reps=int(x.rep.nunique()), xfit_deployed=n_dep / x.rep.nunique(), xfit_cov_deployed=k_x / n_dep if n_dep else np.nan,
                        xfit_cov_lo=lo2, xfit_cov_hi=hi2, xfit_cov_all=k_x / x.rep.nunique(),
                        xfit_far_pop_over_alpha=float((wx[dep] * xs.far_pop[dep]).sum() / n_dep / a) if n_dep else np.nan,
                        xfit_frr_pop=float((wx[dep] * xs.frr_pop[dep]).sum() / n_dep) if n_dep else np.nan)

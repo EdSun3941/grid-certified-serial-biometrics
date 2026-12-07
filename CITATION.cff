@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the article below."
-title: "Grid-certified corner-dominating FAR-FRR envelopes for serial multibiometric threshold design: code and per-split results"
+title: "Lagrangian relaxation for the FAR-FRR upper-bound curve in serial multimodal biometric authentication: code and per-split results"
 authors:
   - family-names: Su
     given-names: Chuan-Hsiang
@@ -12,10 +12,12 @@ authors:
     given-names: Chih-Chun
   - family-names: Hsiao
     given-names: Chiu-Han
+  - family-names: Tsai
+    given-names: Ming-Chi
 license: MIT
-version: "1.3.1"
-date-released: "2026-10-10"
-abstract: "Code, per-split results, tables, figures and run logs for the design of serial (sequential) multibiometric verification thresholds by geometric programming with corner-dominating posynomial FAR-FRR envelopes fitted by exact-dual Lagrangian-relaxation branch-and-bound, evaluated on NIST BSSR1 and a chimeric LFW + BSSR1 subset."
+version: "1.4.0"
+date-released: "2026-12-07"
+abstract: "Code, per-split results, tables, figures and run logs for the design of serial (sequential) multibiometric verification thresholds by geometric programming with corner-dominating posynomial FAR-FRR upper-bound curves fitted by exact-dual Lagrangian-relaxation branch-and-bound, including a test of the constant-product model FAR x FRR = C, evaluated on NIST BSSR1 and a chimeric LFW + BSSR1 subset."
 keywords:
   - multibiometric authentication
   - serial fusion
@@ -26,7 +28,7 @@ keywords:
 repository-code: "https://github.com/EdSun3941/grid-certified-serial-biometrics"
 preferred-citation:
   type: article
-  title: "Grid-Certified Corner-Dominating FAR-FRR Envelopes for Serial Multibiometric Threshold Design via Lagrangian Relaxation-Based Branch-and-Bound"
+  title: "Lagrangian Relaxation for Optimizing the FAR-FRR Upper-Bound Curve in Serial Multimodal Biometric Authentication"
   authors:
     - family-names: Su
       given-names: Chuan-Hsiang

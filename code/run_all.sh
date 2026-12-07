@@ -68,19 +68,49 @@ python3 analyze_sim.py           # T_sim (Table S22)
 python3 analyze_foldA.py         # T_foldA_* (Tables S23, S25); checks that the fold-A designs reproduce those of E3fresh
 # ---- IJIS v12: deployment-weighted means and paired tests of the held-out calibration are computed by analyze_fresh.py,
 #      analyze_mlp.py and analyze_foldA.py above (corrected_t_w in analyze_rev.py); tie-break sensitivity:
-python3 tiebreak_sens.py         # T_tiebreak_summary, T_tiebreak_decisions (Table S26); 1000 draws, about 3 min
+python3 tiebreak_sens.py         # T_tiebreak_summary, T_tiebreak_decisions, T_tiebreak_exact (Table S26); 1000 draws and exact enumeration, about 3 min
+# ---- IJIS v14: FRR cost on one set of splits (T_foldA_cost, Table S27) is written by analyze_foldA.py above, Holm across settings
+#      (p_holm_global) by analyze_fresh.py; certificate status of the envelopes of the new splits and D4 (Table S28), about 1 h:
+for d in fing_x_face fing_x_fing face_x_face lfw_x_fing; do [ -f ../results/tables/T_envelope_certs.csv ] || python3 envelope_certs.py $d; done
+[ -f ../results/tables/T_envelope_certs.csv ] || python3 envelope_certs.py --merge
+# ---- IJIS v17: test of the constant-product model FAR x FRR = C on the score sets (Table 4, Table S29; NumPy only, a few minutes),
+#      and the held-out calibration under three deployment rules, from the stored E3fresh runs (Table S30)
+python3 hyp_product_check.py     # T_hyp_product (per subset where its score file is stored: --ds ... --data ... --out ..., then --merge)
+python3 deploy_rules.py          # T_deploy_rules
+# ---- IJIS v19: selected designs against the best single matcher (Table S32), also at matched FAR, and paired FRR differences with a
+#      presentation-attack detector; from stored results, except the matched-FAR rows of the single matchers, which read the processed
+#      scores (NumPy and pandas only; per subset where its score file is stored: --matched-rows <subset> --data ... --results ... --out ...)
+#      The tables are written by "python3 analyze_cost_benefit.py" after spoof_sens.py below.
+for d in fing_x_face fing_x_fing face_x_face lfw_x_fing; do [ -f ../results/tables/T_single_matched_rows_$d.csv ] || python3 analyze_cost_benefit.py --matched-rows $d; done
 # ---- IJIS (Springer) version: per-trait spoof analysis, Springer tables/figures/references, checks
 python3 spoof_trait.py fing_x_face fing_x_fing face_x_face lfw_x_fing   # T_rev_spoof_trait, T_rev_cost_spoof_trait
 python3 spoof_sens.py            # T_spoof_sens (Table S24): attack strength, score shift, PAD; lambda = 1 reproduces Table 8
+python3 analyze_cost_benefit.py  # IJIS v19: T_single_matcher, T_pad_frr (per-split rows of spoof_sens.py), T_single_matched (Table S32)
+# ---- IJIS v25: analyses for the pre-submission review of 2026-12-05, on the stored designs (no design rerun; Sect. S12, Fig. S2)
+python3 misspec_check.py         # T_misspec*, T_misspec_check (Table S33): joint vs product training FRR; check of the FRR prediction
+python3 spoof_mechanism.py       # T_spoof_mechanism (Table S34): thresholds of the D1 serial designs and partial-artifact exposure
+python3 pad_sens.py              # T_pad_sens (Table S35): detector BPCER per trait and score-dependent detector errors
+python3 gp_cert.py               # T_gp_cert: Lagrangian lower bound for every GP of the proposed designs (original splits)
+for d in fing_x_face fing_x_fing; do for w in N D B; do [ -f ../results/E7miqp/e7miqp_${d}_$( [ $d = fing_x_face ] && echo face_C || echo li_V )_$w.csv ] || \
+  python3 run_e7_miqp.py $d $( [ $d = fing_x_face ] && echo face_C || echo li_V ) $w 600; done; done   # E7miqp: MIQP-OA in the scalability study (timing: run alone)
+# ---- IJIS v26: deep-audit review of 2026-12-07 (no reported design changes; Sect. S12)
+python3 spoof_tieorder.py        # per-order trait exposure; rewrites T_rev_spoof_trait / T_spoof_sens (Table 8, S24); v25 files kept as *_v25.csv
+python3 spoof_sens_fix_check.py  # T_spoof_sens_fix_check: the corrected spoof_sens.py reproduces the rewritten D1 values
+python3 tail_check.py            # T_tail*, envelope excess at the reject thresholds (P1 and P1-rel)
+python3 cert_floor_check.py      # T_cert_floor_check: zero floor of the P1 bound leaves the search unchanged (D4 face envelopes)
+# ---- IJIS v27: second-round review of 2026-12-07 (pad_sens.py above now includes the D4 SPRT with the tie tolerance)
+python3 spoof_d4_tol_check.py    # T_spoof_d4_tol_check: rerun of spoof_sens.py / spoof_trait.py on D4 reproduces the stored values
 #   (D4 splits 2-9 were designed on the 24-core PC; for the article, spoof_trait.py and spoof_sens.py were also run for D4 on that PC
 #    and merged with python3 merge_d4_spoof.py <folder with the PC raw files>; see code/README.md, IJIS v09)
 if [ -d ../paper_ijis ]; then
   PAPER=../paper_ijis python3 make_main_tables.py
   PAPER=../paper_ijis python3 make_supp_tables.py
+  PAPER=../paper_ijis python3 make_s12_tables.py   # Tables S33-S35 (IJIS v25)
   FIGSTYLE=springer python3 figures.py all   # ../results/figures_springer (84 / 174 mm, Arial-metric lettering)
   S=../results/figures_springer; F=../paper_ijis/figures
-  cp $S/F2_envelopes_fing_x_face_face_C_s0.pdf $F/Fig2.pdf; cp $S/F5_scalability_rev.pdf $F/Fig3.pdf
-  cp $S/F3_system_frr_rev.pdf $F/Fig4.pdf; cp $S/F4_conservativeness_rev.pdf $F/Fig5.pdf; cp $S/F2_envelopes_fing_x_fing_li_V_s0.pdf $F/FigS1.pdf
+  # Figs. 1 and 2 of the paper are TikZ drawings (../paper_ijis/figsrc); the Matplotlib figures are Figs. 3-5 (since IJIS v23)
+  cp $S/F2_envelopes_fing_x_face_face_C_s0.pdf $F/Fig3.pdf; cp $S/F3_system_frr_rev.pdf $F/Fig4.pdf; cp $S/F4_conservativeness_rev.pdf $F/Fig5.pdf
+  cp $S/F2_envelopes_fing_x_fing_li_V_s0.pdf $F/FigS1.pdf; cp $S/F5_scalability_rev.pdf $F/FigS2.pdf   # Online Resource 1
   python3 make_springer_refs.py
   (cd ../paper_ijis && for i in 1 2; do pdflatex -interaction=nonstopmode main.tex >/dev/null; pdflatex -interaction=nonstopmode ESM_1.tex >/dev/null; done)
   PAPER=../paper_ijis python3 verify_numbers.py

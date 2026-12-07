@@ -195,14 +195,20 @@ def fig_system_rev():
     fig.tight_layout(rect=(0, 0.24 if SPRINGER else 0.17, 1, 1), pad=0.3); fig.savefig(f"{OUT}/F3_system_frr_rev.pdf"); plt.close(fig)
 
 def fig_conservative_rev(method="LR-P1-N2"):
-    """F4 (revision): left, predicted vs realized FRR (bootstrap-calibrated designs; selected designs marked);
-    right, test FAR / alpha without calibration, with Clopper-Pearson calibration and with the subject bootstrap."""
+    """F4 (revision): (a) predicted vs realized FRR (bootstrap-calibrated designs; selected designs marked);
+    (b)-(d) test FAR / alpha without calibration, with Clopper-Pearson calibration and with the subject bootstrap,
+    one panel per subset (v26)."""
     b = pd.concat([pd.read_csv(f) for f in glob.glob("../results/E3b/main_*.csv")], ignore_index=True)
     c = pd.concat([pd.read_csv(f) for f in glob.glob("../results/E3cal/main_*.csv")], ignore_index=True)
     p = pd.concat([pd.read_csv(f) for f in glob.glob("../results/E3/main_*.csv")], ignore_index=True)
     b, c, p = [x[(x.method == method) & (x.feasible == True)] for x in (b, c, p)]
     sel = pd.read_csv("../results/tables/T_rev_selected.csv"); sel = sel[sel.method == method]
-    fig, axs = plt.subplots(1, 2, figsize=(W2, 2.4))
+    # v26: panel (b) of v25 pooled the designs of D1-D3 with equal weight per design, so that D1 (64 orders) made up
+    # most of the histogram; panels (b)-(d) now show each subset separately (share of that subset's designs)
+    fig = plt.figure(figsize=(W2, 2.5))
+    gs = fig.add_gridspec(1, 4, width_ratios=[1.32, 1, 1, 1])
+    axs = [fig.add_subplot(gs[0, 0])]; axs += [fig.add_subplot(gs[0, k]) for k in (1, 2, 3)]
+    for a_ in axs[2:]: a_.sharey(axs[1])
     ax = axs[0]
     for ds, col, mk, lab in [("fing_x_face", C[0], "o", "D1"), ("fing_x_fing", C[1], "s", "D2"), ("face_x_face", C[2], "^", "D3")]:
         d = b[b.dataset == ds]; ax.scatter(d.frr_pred_cal, d.frr_test, s=8, color=col, marker=mk, alpha=0.45, lw=0, label=lab)
@@ -211,30 +217,42 @@ def fig_conservative_rev(method="LR-P1-N2"):
             for o in str(r.orders).split("|"): keys.add((r.seed, r.alpha, o))
         ds_sel = d[[(s_, a_, o_) in keys for s_, a_, o_ in zip(d.seed, d.alpha, d.order)]]
         ax.scatter(ds_sel.frr_pred_cal, ds_sel.frr_test, s=18, facecolor="none", edgecolor="#0b0b0b", marker=mk, lw=0.7)
-    ax.scatter([], [], s=18, facecolor="none", edgecolor="#0b0b0b", marker="o", lw=0.7, label="selected designs")
+    ax.scatter([], [], s=18, facecolor="none", edgecolor="#0b0b0b", marker="o", lw=0.7, label="selected")
     lim = [0, 0.45]; ax.plot(lim, lim, color="#0b0b0b", lw=0.8, ls=(0, (4, 2))); ax.set_xlim(lim); ax.set_ylim(lim)
-    ax.set_xlabel("Predicted system FRR (envelope-based)"); ax.set_ylabel("Realized test FRR")
-    ax.legend(frameon=False, loc="upper left", markerscale=1.3)
-    if SPRINGER:
-        for k_, a_ in enumerate(axs): a_.set_title(f"({'ab'[k_]})", fontsize=8, loc="left")
-    ax = axs[1]; bins = np.linspace(0, 2.5, 26)
-    for x, col, lab, dsh in [(p, C[1], "Uncalibrated", "solid"), (c, "#52514e", "Clopper-Pearson calibration", (0, (4, 1.5))),
-                             (b, C[0], "Subject-bootstrap calibration", (0, (1, 1)))]:
-        ax.hist(np.clip(x.far_test / x.alpha, 0, 2.5), bins=bins, histtype="step", color=col, lw=1.3, ls=dsh, label=lab,
-                weights=np.full(len(x), 1.0 / len(x)))
-    ax.axvline(1.0, color="#0b0b0b", lw=0.9, ls=(0, (4, 2)))
-    ax.set_xlabel(r"Realized test FAR / $\alpha$"); ax.set_ylabel("Share of designs"); ax.legend(frameon=False, loc="upper right")
-    fig.tight_layout(pad=0.3); fig.savefig(f"{OUT}/F4_conservativeness_rev.pdf"); plt.close(fig)
+    ax.set_xlabel("Predicted system FRR"); ax.set_ylabel("Realized test FRR")
+    ax.legend(frameon=False, loc="lower right", markerscale=1.3, handletextpad=0.3, borderaxespad=0.2)
+    ax.set_title("(a)", fontsize=8, loc="left")
+    bins = np.linspace(0, 2.5, 26)
+    cal = [(p, C[1], "Uncalibrated", "solid"), (c, "#52514e", "Clopper-Pearson", (0, (4, 1.5))),
+           (b, C[0], "Subject bootstrap", (0, (1, 1)))]
+    for k, (ds, lab) in enumerate([("fing_x_face", "D1"), ("fing_x_fing", "D2"), ("face_x_face", "D3")]):
+        ax = axs[k + 1]
+        for x, col, lab_, dsh in cal:
+            xx = x[x.dataset == ds]
+            ax.hist(np.clip(xx.far_test / xx.alpha, 0, 2.5), bins=bins, histtype="step", color=col, lw=1.2, ls=dsh,
+                    label=lab_, weights=np.full(len(xx), 1.0 / len(xx)))
+        ax.axvline(1.0, color="#0b0b0b", lw=0.9, ls=(0, (4, 2)))
+        ax.set_xlabel(r"Test FAR / $\alpha$"); ax.set_title(f"({'bcd'[k]}) {lab}", fontsize=8, loc="left")
+        if k == 0: ax.set_ylabel("Share of designs")
+        else: plt.setp(ax.get_yticklabels(), visible=False)
+    from matplotlib.lines import Line2D
+    fig.legend(handles=[Line2D([], [], color=col, lw=1.2, ls=dsh, label=lab_) for _, col, lab_, dsh in cal],
+               frameon=False, loc="lower center", ncol=3, handlelength=2.4, bbox_to_anchor=(0.64, -0.01))
+    fig.tight_layout(pad=0.3, rect=(0, 0.075, 1, 1)); fig.savefig(f"{OUT}/F4_conservativeness_rev.pdf"); plt.close(fig)
 
 def fig_scalability_rev(tlim=600):
     """F5 (revision): time of the exact-dual LR-BB (P1, P2) and the P2 MILP, with the subgradient LR-BB and
-    enumeration (P1) from the original runs, versus N, |D| and |B|."""
+    enumeration (P1) from the original runs, versus N, |D| and |B|; v25 adds the P1 MIQP by outer approximation
+    (run_e7_miqp.py, results/E7miqp)."""
     new = pd.concat([pd.read_csv(f) for f in glob.glob("../results/E7v2/e7v2_*.csv")], ignore_index=True)
+    mq = pd.concat([pd.read_csv(f) for f in glob.glob("../results/E7miqp/e7miqp_*.csv")], ignore_index=True)
+    mq = mq[mq.method == "MIQP-OA (HiGHS)"].copy()
     old = pd.concat([pd.read_csv(f) for f in glob.glob("../results/E7/e7_*.csv")], ignore_index=True)
-    for x in (new, old): x["complete"] = x["complete"].astype(str).str.lower().eq("true")
+    for x in (new, old, mq): x["complete"] = x["complete"].astype(str).str.lower().eq("true")
     series = [(new[(new.method == "LR-BB exact dual") & (new.obj == "P1")], "Exact-dual LR-BB, P1", C[0], "o", "solid"),
               (new[(new.method == "LR-BB exact dual") & (new.obj == "P2")], "Exact-dual LR-BB, P2", C[2], "^", (0, (6, 1.5, 1, 1.5))),
               (new[new.method == "MILP (HiGHS)"], "MILP (HiGHS), P2", C[3], "D", (0, (2, 1))),
+              (mq, "MIQP-OA (HiGHS), P1", C[5], "X", (0, (1, 1))),
               (old[old.method == "LR-BB + OBBT"], f"Subgradient LR-BB, P1 ({'preliminary' if SPRINGER else 'first version'})", C[4], "v", (0, (3, 1, 1, 1))),
               (old[old.method == "ENUM"], f"Enumeration, P1 ({'preliminary' if SPRINGER else 'first version'})", C[1], "s", (0, (4, 1.5)))]
     DSs = [("fing_x_fing", "li_V", True), ("fing_x_face", "face_C", False)]

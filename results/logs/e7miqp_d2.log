@@ -1,0 +1,20 @@
+=== fing_x_fing li_V N 09:08:04
+N N 1 [('LR-BB exact dual', 0.57, 'complete'), ('MIQP-OA (HiGHS)', 0.23, 'optimal')]
+N N 2 [('LR-BB exact dual', 0.52, 'complete'), ('MIQP-OA (HiGHS)', 0.68, 'optimal')]
+N N 3 [('LR-BB exact dual', 0.58, 'complete'), ('MIQP-OA (HiGHS)', 0.5, 'optimal')]
+N N 4 [('LR-BB exact dual', 0.3, 'complete'), ('MIQP-OA (HiGHS)', 0.42, 'optimal')]
+N N 5 [('LR-BB exact dual', 0.39, 'complete'), ('MIQP-OA (HiGHS)', 0.54, 'optimal')]
+=== fing_x_fing li_V D 09:08:10
+D nbins 30 [('LR-BB exact dual', 0.37, 'complete'), ('MIQP-OA (HiGHS)', 0.32, 'optimal')]
+D nbins 60 [('LR-BB exact dual', 0.52, 'complete'), ('MIQP-OA (HiGHS)', 0.42, 'optimal')]
+D nbins 120 [('LR-BB exact dual', 0.45, 'complete'), ('MIQP-OA (HiGHS)', 0.49, 'optimal')]
+D nbins 240 [('LR-BB exact dual', 0.43, 'complete'), ('MIQP-OA (HiGHS)', 0.52, 'optimal')]
+D nbins 480 [('LR-BB exact dual', 0.36, 'complete'), ('MIQP-OA (HiGHS)', 0.4, 'optimal')]
+D nbins 960 [('LR-BB exact dual', 0.27, 'complete'), ('MIQP-OA (HiGHS)', 0.33, 'optimal')]
+=== fing_x_fing li_V B 09:08:17
+B bstep 0.1 [('LR-BB exact dual', 0.01, 'complete'), ('MIQP-OA (HiGHS)', 0.05, 'optimal')]
+B bstep 0.05 [('LR-BB exact dual', 0.03, 'complete'), ('MIQP-OA (HiGHS)', 0.08, 'optimal')]
+B bstep 0.02 [('LR-BB exact dual', 0.45, 'complete'), ('MIQP-OA (HiGHS)', 0.47, 'optimal')]
+B bstep 0.01 [('LR-BB exact dual', 2.72, 'complete'), ('MIQP-OA (HiGHS)', 0.89, 'optimal')]
+B bstep 0.005 [('LR-BB exact dual', 40.45, 'complete'), ('MIQP-OA (HiGHS)', 1.46, 'optimal')]
+=== done 09:09:04

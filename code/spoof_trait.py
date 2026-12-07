@@ -26,6 +26,7 @@ def serial_accept(sc, I, thr):
 
 
 def run(ds):
+    from spoof_sens import TIE_TOL, paths_tol   # v27 (imported here: spoof_sens.py imports this module)
     M = MATCHERS[ds]; D = dict(np.load(data_file(ds))); TR = TRAITS[ds]
     D4 = ds == "lfw_x_fing"                     # D4: designs of results/E3fresh (calib boot), selection T_fresh_selected
     sel = pd.read_csv("../results/tables/T_fresh_selected.csv" if D4 else "../results/tables/T_rev_selected.csv")
@@ -72,11 +73,16 @@ def run(ds):
                         c = 0; cum = []
                         for m, x in zip(chain, sc): c = c + llr[m](x); cum.append(c)
                         sc = cum
-                    rates[t].append(serial_accept(sc, I, thr))
+                    tol = TIE_TOL.get((ds, meth, seed))   # v27: D4 SPRT, splits 4 and 7 (see spoof_sens.py)
+                    rates[t].append(serial_accept(sc, I, thr) if tol is None else float(paths_tol(sc, thr, tol)[0][I].mean()))
             per = {t: (np.nanmean(v) if len(v) and not np.all(np.isnan(v)) else np.nan) for t, v in rates.items()}
             vals = [v for v in per.values() if np.isfinite(v)]
-            rowsA.append({"dataset": ds, "seed": seed, "alpha": ALPHA, "method": meth, "spoof_trait_max": max(vals),
-                          "spoof_trait_mean": float(np.mean(vals)), "n_traits": len(vals),
+            # v26: largest / mean over the traits acquired by each tied order, then averaged over the tied orders
+            # (up to v25: largest / mean of the per-trait averages `per`; see spoof_tieorder.py)
+            R_ = np.array([rates[t] for t in TR], float)                # traits x tied orders, NaN: trait not acquired
+            rowsA.append({"dataset": ds, "seed": seed, "alpha": ALPHA, "method": meth,
+                          "spoof_trait_max": float(np.mean(np.nanmax(R_, axis=0))),
+                          "spoof_trait_mean": float(np.mean(np.nanmean(R_, axis=0))), "n_traits": len(vals),
                           **{f"spoof_{t.replace(' ', '_')}": v for t, v in per.items()}})
         # ---------------- Part B: stage-capped designs of E8 (not run for D4)
         if D4: print(ds, seed, flush=True); continue
@@ -105,13 +111,16 @@ if __name__ == "__main__":
         a, b = run(ds)
         pd.DataFrame(a).to_csv(f"../results/tables/spoof_trait_raw_{ds}.csv", index=False)
         if b: pd.DataFrame(b).to_csv(f"../results/tables/cost_spoof_trait_raw_{ds}.csv", index=False)
-    import glob
-    A = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("../results/tables/spoof_trait_raw_*.csv"))], ignore_index=True)
+    import glob, os, re
+    # v27: only the per-subset files (not the *_local.csv or *_v25.csv copies kept for the record)
+    A = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("../results/tables/spoof_trait_raw_*.csv"))
+                   if re.fullmatch(r"spoof_trait_raw_(face_x_face|fing_x_face|fing_x_fing|lfw_x_fing)\.csv", os.path.basename(f))], ignore_index=True)
     agg = A.groupby(["dataset", "method"]).agg(spoof_trait_max=("spoof_trait_max", "mean"), spoof_trait_mean=("spoof_trait_mean", "mean"),
                                                n=("seed", "size")).reset_index()
     agg["source"] = np.where(agg.dataset == "lfw_x_fing", "results/E3fresh thresholds (calib boot) + test scores; spoof_trait.py (per-trait perfect spoof)",
                              "results/E3b thresholds + test scores; spoof_trait.py (per-trait perfect spoof)")
     agg.to_csv("../results/tables/T_rev_spoof_trait.csv", index=False)
-    B = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("../results/tables/cost_spoof_trait_raw_*.csv"))], ignore_index=True)
+    B = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("../results/tables/cost_spoof_trait_raw_*.csv"))
+                   if re.fullmatch(r"cost_spoof_trait_raw_(face_x_face|fing_x_face|fing_x_fing)\.csv", os.path.basename(f))], ignore_index=True)
     B.to_csv("../results/tables/T_rev_cost_spoof_trait.csv", index=False)
     print(agg.round(3).to_string())

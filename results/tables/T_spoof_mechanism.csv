@@ -1,0 +1,5 @@
+method,mean_stages,median_a_acc_nonfinal,median_a_rej_nonfinal,share_zero_far_accept_nonfinal,n_nonfinal_stages,median_a_acc_final,mean_reach_imp_last_stage,mean_reach_imp_stage2,source
+LR-P1-N2,3.6750000000000003,0.0001508159140952703,0.8355804904533526,0.028037383177570104,63,7.540795704763514e-05,0.43381154546094364,0.9330477885359797,"spoof_mechanism.py: D1, alpha=1e-3, selected designs of the original splits (E3b), training half"
+S1-Marcialis,3.975,0.0,0.855563599070974,1.0,260,0.0006635900220191004,0.623010549573191,0.8557371106854751,"spoof_mechanism.py: D1, alpha=1e-3, selected designs of the original splits (E3b), training half"
+S2-Symmetric,3.9666666666666663,0.0,0.855563599070974,0.99625468164794,264,0.0006635900220191004,0.6221455574658905,0.854977511671476,"spoof_mechanism.py: D1, alpha=1e-3, selected designs of the original splits (E3b), training half"
+S4-Direct,3.9273809523809526,0.0001508159140952703,0.5,0.3212688084587231,102,0.0009803034416191458,0.13478500832360213,0.9168382915860521,"spoof_mechanism.py: D1, alpha=1e-3, selected designs of the original splits (E3b), training half"

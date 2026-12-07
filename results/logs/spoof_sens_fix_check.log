@@ -1,0 +1,29 @@
+fing_x_face 0
+fing_x_face 1
+fing_x_face 2
+fing_x_face 3
+fing_x_face 4
+fing_x_face 5
+fing_x_face 6
+fing_x_face 7
+fing_x_face 8
+fing_x_face 9
+                 column  max_abs_diff_without_logreg  max_abs_diff_logreg  n_rows
+0      strength_0_worst                 1.365011e-16         4.044074e-17      80
+1       strength_0_mean                 1.365011e-16         4.044074e-17      80
+2   strength_0.25_worst                 1.665335e-16         4.788842e-04      80
+3    strength_0.25_mean                 1.387779e-16         1.596281e-04      80
+4    strength_0.5_worst                 1.110223e-16         3.441980e-04      80
+5     strength_0.5_mean                 1.665335e-16         1.895583e-04      80
+6   strength_0.75_worst                 2.220446e-16         2.544072e-04      80
+7    strength_0.75_mean                 2.220446e-16         6.784193e-04      80
+8      strength_1_worst                 2.220446e-16         1.945467e-04      80
+9       strength_1_mean                 1.665335e-16         6.834077e-04      80
+10      shift_0.5_worst                 4.440892e-16         7.482566e-05      80
+11       shift_0.5_mean                 3.330669e-16         1.072501e-03      80
+12        shift_1_worst                 2.220446e-16         1.496513e-05      80
+13         shift_1_mean                 2.220446e-16         1.671106e-03      80
+14        pad_0.2_worst                 1.387779e-16         3.813505e-05      80
+15         pad_0.2_mean                 1.387779e-16         1.339616e-04      80
+16       pad_0.05_worst                 1.665335e-16         9.533761e-06      80
+17        pad_0.05_mean                 1.526557e-16         3.349039e-05      80

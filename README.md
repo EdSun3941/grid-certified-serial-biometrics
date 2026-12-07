@@ -1,21 +1,24 @@
-# Grid-certified corner-dominating FAR–FRR envelopes for serial multibiometric threshold design
+# Lagrangian relaxation for the FAR–FRR upper-bound curve in serial multimodal biometric authentication
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23072674.svg)](https://doi.org/10.5281/zenodo.23072674)
 
 Code and per-split results for the article
 
-> C.-H. Su, F. Y.-S. Lin, T.-L. Sun, C.-C. Yeh, C.-H. Hsiao, "Grid-Certified Corner-Dominating FAR–FRR Envelopes for
-> Serial Multibiometric Threshold Design via Lagrangian Relaxation-Based Branch-and-Bound", submitted to the
-> *International Journal of Information Security*.
+> C.-H. Su, F. Y.-S. Lin, T.-L. Sun, C.-C. Yeh, C.-H. Hsiao, M.-C. Tsai, "Lagrangian Relaxation for Optimizing the
+> FAR–FRR Upper-Bound Curve in Serial Multimodal Biometric Authentication", submitted to the *International Journal of
+> Information Security*.
+
+The article was retitled in version 1.4.0; the repository keeps its earlier name.
 
 The package designs the thresholds of a serial (sequential) multibiometric verification system by geometric
 programming under a system-level false acceptance rate (FAR) requirement. Each matcher's empirical FAR–FRR trade-off is
 replaced by a posynomial envelope that dominates the corner points of its operating staircase, which bounds the training
 FRR of every threshold with positive FAR. The envelopes are fitted by a branch-and-bound search whose bounds come from the
 exact Lagrangian dual of the fitting problem, which gives a numerical (double-precision) certificate of global optimality
-over the exponent grid. The evaluation
-compares the designs with decision-level serial rules, a sequential probability ratio test and parallel score fusion
-(including a small multilayer perceptron) on three subsets of NIST BSSR1 and a chimeric LFW + BSSR1 subset.
+over the exponent grid. The package also tests the constant-product model FAR × FRR = C of the earlier geometric-programming
+design on the same data. The evaluation compares the designs with decision-level serial rules, a sequential probability
+ratio test and parallel score fusion (including a small multilayer perceptron) on three subsets of NIST BSSR1 and a
+chimeric LFW + BSSR1 subset.
 
 ## Contents
 
@@ -23,15 +26,18 @@ compares the designs with decision-level serial rules, a sequential probability 
 |---|---|
 | `code/` | all scripts (Python 3), job lists, the one-command driver `run_all.sh`, and `code/README.md` with a table mapping every experiment to its script, output and place in the article |
 | `code/dev/` | diagnostics used during development; not needed to reproduce the article |
-| `results/` | per-split CSV outputs of every experiment (`E1`, `E1xd`, `E2`, `E2ref`, `E2v2`, `E2miqp`, `E3`, `E3b`, `E3cal`, `E3fresh`, `E3mlp`, `E3sensall`, `E7`, `E7v2`, `E8`, `E9sim`, `S3`), the table CSVs in `results/tables` (each with a `source` column naming its inputs), the figures, and the run logs |
+| `results/` | per-split CSV outputs of every experiment (`E1`, `E1xd`, `E2`, `E2ref`, `E2v2`, `E2miqp`, `E3`, `E3b`, `E3cal`, `E3foldA`, `E3fresh`, `E3mlp`, `E3sensall`, `E7`, `E7miqp`, `E7v2`, `E8`, `E9sim`, `S3`), the table CSVs in `results/tables` (each with a `source` column naming its inputs; files ending in `_v25`, `_v26` or `_local` are earlier versions kept for the record), the figures, and the run logs; `results/README.txt` lists every file by version |
 | `results/E3b_round1` | E3b rows before the refit of the system envelopes by the exact-dual LR-BB (kept for comparison, see `code/README.md`) |
 | `results/E3fresh_provenance.csv` | which machine computed each file of `E3fresh` and the outcome of the cross-machine comparison |
 | `results/E3fresh_pc_overlap/` | the second machine's copies of the seven splits computed on both machines |
 | `data/` | instructions for obtaining the data (the score files are not redistributed) and the build log of subset D4 |
+| `refcheck/` | the reference check of the manuscript (Crossref metadata of every reference) |
+| `RELEASE_NOTES_v1.4.0.md` | what version 1.4.0 adds to version 1.3.1 |
 
 ## Requirements
 
-Python 3.11 or 3.12 with the packages in `requirements.txt` (the versions used for the article are pinned there).
+Python 3.11–3.13 with the packages in `requirements.txt` (the versions used for the experiments are pinned there; the
+analyses added in version 1.4.0 ran with Python 3.13 and the newer versions listed in `code/README.md`).
 No commercial solver is needed: linear and mixed-integer programs are solved by HiGHS through SciPy. OpenCV is needed
 only to rebuild subset D4 from the LFW images.
 
@@ -80,6 +86,17 @@ fold A with seed 3000 + split and fold B with seed 4000 + split. Further seeds a
 
 ## Version history
 
+- **v1.4.0** (December 2026): version for the submission of the retitled article ("Lagrangian Relaxation for Optimizing
+  the FAR–FRR Upper-Bound Curve ..."), with M.-C. Tsai among the authors. No experiment was rerun. New: the test of the
+  constant-product model (`hyp_product_check.py`), the deployment rules of the held-out calibration (`deploy_rules.py`),
+  the certificate status of all envelopes (`envelope_certs.py`, `cert_floor_check.py`), the comparison with the best single
+  matcher (`analyze_cost_benefit.py`), the dependence, attack-mechanism, detector and GP-optimality analyses
+  (`misspec_check.py`, `spoof_mechanism.py`, `pad_sens.py`, `gp_cert.py`, `tail_check.py`), and the mixed-integer runs of the
+  scalability study (`run_e7_miqp.py`). Corrections: the simulated attack exposure is aggregated per tied order
+  (`spoof_tieorder.py`; Table 8 and Table S24 of the article), the P1 bound of `envelope_solvers.py` is floored at zero
+  (reported root gaps only), and the attack and detector scripts read only the per-subset result files. The earlier
+  values are kept as `*_v25.csv` and `*_v26.csv`. See `RELEASE_NOTES_v1.4.0.md` and `code/README.md`, sections "IJIS v14"
+  to "IJIS v27".
 - **v1.3.1** (October 2026): citation metadata and manuscript checks only. The preferred citation in `CITATION.cff` follows
   the revised author order of the article (M.-C. Tsai last), and `verify_numbers.py` checks the revised author list and
   affiliation and no longer mistakes the LaTeX primitive `\@@input` for an unreplaced placeholder. Code, results and
@@ -114,8 +131,9 @@ fold A with seed 3000 + split and fold B with seed 4000 + split. Further seeds a
 
 ## Citation
 
-See `CITATION.cff`. Version 1.0.0 (first submission) is archived at Zenodo, https://doi.org/10.5281/zenodo.23072674;
-version 1.3.1 is the version used for the revised article (analysis identical to v1.3.0; version 1.2.0 was used for the previous revision).
+See `CITATION.cff`. Version 1.0.0 is archived at Zenodo, https://doi.org/10.5281/zenodo.23072674, and version 1.3.1 at
+https://doi.org/10.5281/zenodo.23284170; version 1.4.0 is the version used for the article as submitted to the
+*International Journal of Information Security*.
 Please cite the article once it is published.
 
 ## License

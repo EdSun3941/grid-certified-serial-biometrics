@@ -66,6 +66,8 @@ def fit_envelope(method, gen, imp, B=B_DEFAULT, mode="corner", region=None, nbin
     xmin, xmax = float(xd.min()), float(xd.max())
     env = Envelope(kind, terms, xmin, xmax)
     gd = env(xd)
+    if not np.all(gd >= yd - 1e-12):     # v26: explicit warning (the flag `dominates_all` below was already recorded)
+        import warnings; warnings.warn(f"fit_envelope({method}): {int(np.sum(gd < yd - 1e-12))} corners not dominated after {rounds} rounds")
     info.update({"rounds": rounds, "n_fit": len(x), "n_dom": len(xd), "dominates_all": bool(np.all(gd >= yd - 1e-12)),
                  "sse_fit": float(np.sum((env(x) - y) ** 2)), "maxerr_fit": float(np.max(env(x) - y)),
                  "rsse_dom": float(np.sum(((env(xd) - yd) / yd) ** 2)), "maxrel_dom": float(np.max((env(xd) - yd) / yd)),

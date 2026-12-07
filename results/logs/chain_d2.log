@@ -1,0 +1,9 @@
+== pad D4 08:45:18
+exit 0
+== misspec D2 08:50:14
+exit 0
+== gp_cert D2 08:51:38
+exit 0
+== pad D2 08:51:42
+exit 1
+== done 08:52:26

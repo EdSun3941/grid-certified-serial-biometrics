@@ -13,11 +13,11 @@ Attack models for a spoofed trait t (other traits keep the impostor's own scores
            the impostor's own traits) is rejected with probability BPCER = 0.01.  A trait is acquired at the first
            stage that uses one of its matchers (the two face matchers of D1/D3 compare one face image); parallel fusion
            acquires every trait.  An attack is accepted iff the chain accepts it and every PAD it meets passes.
-For every model the acceptance rate is computed per trait and split; 'worst' is the largest over the traits the method
-acquires (as in Table 8), then averaged over splits.  With PAD, the genuine test FRR including PAD rejections and the
+For every model the acceptance rate is computed per trait, tied order and split; 'worst' is the largest over the traits
+the tied order acquires (as in Table 8), averaged over the tied orders (v26; see spoof_tieorder.py) and then over splits.  With PAD, the genuine test FRR including PAD rejections and the
 mean number of trait acquisitions per genuine and per impostor claim are reported as well.
 Output: results/tables/spoof_sens_raw_<dataset>.csv, results/tables/T_spoof_sens.csv"""
-import json, sys, glob, numpy as np, pandas as pd
+import json, sys, glob, os, re, numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 from experiment_core import make_blocks
 from serial_design import llr_function
@@ -25,6 +25,25 @@ from data import MATCHERS, data_file
 from spoof_trait import TRAITS, METHODS, ALPHA
 
 LAMS = [0.0, 0.25, 0.5, 0.75, 1.0]; SHIFTS = [0.5, 1.0]; APCERS = [0.2, 0.05]; BPCER = 0.01
+
+
+# v26/v27: the SPRT of D4 splits 4 and 7 was evaluated on the PC that designed D4 splits 2-9; its accept bound lies on a
+# plateau of the histogram LLR, and counting a cumulative LLR within a relative 1e-9 of a bound as on the bound
+# reproduces the PC values on this machine (see spoof_tieorder.py)
+TIE_TOL = {("lfw_x_fing", "S3-SPRT", 4): 1e-9, ("lfw_x_fing", "S3-SPRT", 7): 1e-9}
+
+
+def paths_tol(scores, thr, d):
+    """paths() of spoof_sens.py with a score within d (relative) of a bound counted as on the bound."""
+    S = len(scores); shp = scores[0].shape; e = lambda t: t - d * max(1.0, abs(t))
+    decided = np.zeros(shp, bool); acc = np.zeros(shp, bool); used = np.zeros(shp, np.int8)
+    for s in range(S):
+        und = ~decided; used[und] += 1
+        if s < S - 1:
+            ta, tr = thr[s]; a = und & (scores[s] >= e(ta)); r = und & (scores[s] < e(tr)); acc |= a; decided |= a | r
+        else:
+            acc |= und & (scores[s] >= e(thr[s])); decided[:] = True
+    return acc, used
 
 
 def paths(scores, thr):
@@ -101,7 +120,8 @@ def run(ds):
                         c = 0; cum = []
                         for m, x in zip(chain, xs): c = c + llr[m](x); cum.append(c)
                         xs = cum
-                    return paths(xs, thr)
+                    tol = TIE_TOL.get((ds, meth, seed))
+                    return paths(xs, thr) if tol is None else paths_tol(xs, thr, tol)
                 # trait acquisitions as a function of the stages used
                 fu = {t: (1 if par_ else first_use(chain, TR[t])) for t in TR}
                 def n_acq(used, exclude=None):
@@ -127,12 +147,14 @@ def run(ds):
             row = {"dataset": ds, "seed": seed, "alpha": ALPHA, "method": meth, "n_orders": len(orders),
                    "frr_test": float(np.mean(frr0)), "frr_test_pad": float(np.mean(frr_pad)),
                    "acq_gen": float(np.mean(acq_g)), "acq_imp": float(np.mean(acq_i))}
+            # v26: largest / mean over the traits acquired by each tied order, then averaged over the tied orders
+            # (up to v25 the largest / mean of the per-trait averages over the orders; see spoof_tieorder.py)
             for mo, p in MODELS:
-                per = [np.nanmean(acc_rates[(mo, p, t)]) for t in TR if not np.all(np.isnan(acc_rates[(mo, p, t)]))]
-                row[f"{mo}_{p:g}_worst"] = max(per); row[f"{mo}_{p:g}_mean"] = float(np.mean(per))
+                R_ = np.array([acc_rates[(mo, p, t)] for t in TR], float)
+                row[f"{mo}_{p:g}_worst"] = float(np.mean(np.nanmax(R_, axis=0))); row[f"{mo}_{p:g}_mean"] = float(np.mean(np.nanmean(R_, axis=0)))
             for a in APCERS:
-                per = [np.nanmean(pad_rates[(a, t)]) for t in TR if not np.all(np.isnan(pad_rates[(a, t)]))]
-                row[f"pad_{a:g}_worst"] = max(per); row[f"pad_{a:g}_mean"] = float(np.mean(per))
+                R_ = np.array([pad_rates[(a, t)] for t in TR], float)
+                row[f"pad_{a:g}_worst"] = float(np.mean(np.nanmax(R_, axis=0))); row[f"pad_{a:g}_mean"] = float(np.mean(np.nanmean(R_, axis=0)))
             rows.append(row)
         print(ds, seed, flush=True)
     del D
@@ -143,7 +165,9 @@ if __name__ == "__main__":
     dss = sys.argv[1:] or ["fing_x_face", "fing_x_fing", "face_x_face", "lfw_x_fing"]
     for ds in dss:
         pd.DataFrame(run(ds)).to_csv(f"../results/tables/spoof_sens_raw_{ds}.csv", index=False)
-    A = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("../results/tables/spoof_sens_raw_*.csv"))], ignore_index=True)
+    # v27: only the per-subset files (not the *_local.csv or *_v25.csv copies kept for the record)
+    A = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("../results/tables/spoof_sens_raw_*.csv"))
+                   if re.fullmatch(r"spoof_sens_raw_(face_x_face|fing_x_face|fing_x_fing|lfw_x_fing)\.csv", os.path.basename(f))], ignore_index=True)
     val = [c for c in A.columns if c.endswith("_worst") or c.endswith("_mean") or c in ("frr_test", "frr_test_pad", "acq_gen", "acq_imp")]
     agg = A.groupby(["dataset", "method"])[val].mean().reset_index(); agg["n"] = A.groupby(["dataset", "method"]).size().values
     agg["source"] = "spoof_sens.py: designs of T_rev_selected (E3b) / T_fresh_selected boot (E3fresh, D4) at alpha=1e-3 + test scores"
